@@ -1,0 +1,4174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteBox — Notas e Checklists</title>
+
+    <style>
+        /* ============================================================
+           TEMA CLARO (PADRÃO)
+           ============================================================ */
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface2: #f1f5f9;
+            --text: #1e293b;
+            --text2: #64748b;
+            --border: #e2e8f0;
+            --primary: #1976d2;
+            --primary-light: #42a5f5;
+            --primary-glow: 0 0 18px rgba(25, 118, 210, 0.3);
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.08);
+            --radius: 18px;
+            --radius-sm: 12px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --fab-bg: #1976d2;
+            --fab-color: #fff;
+            --note-default: #ffffff;
+            --card-bg: #ffffff;
+            --checkbox-accent: #1976d2;
+            --header-bg: #ffffff;
+            --header-border: #e2e8f0;
+            --header-text: #1e293b;
+            --header-icon: #64748b;
+            --input-bg: #f1f5f9;
+            --hover-bg: #f1f5f9;
+            --btn-voltar-bg: #f1f5f9;
+            --btn-voltar-text: #1e293b;
+            --btn-voltar-hover-bg: #1976d2;
+            --btn-voltar-hover-text: #fff;
+            --fixado-border: #ffb300;
+            --fixado-glow: 0 0 14px rgba(255, 179, 0, 0.3);
+            --fixado-badge-bg: #ffb300;
+            --fixado-badge-text: #1e293b;
+            --modal-bg: #ffffff;
+            --confetti-primary: #42a5f5;
+            --confetti-secondary: #1976d2;
+            --confetti-accent: #90caf9;
+            --folder-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            --folder-inner: #ffffff;
+            --folder-tab: #e8e8e8;
+            --box-color: #1976d2;
+            --note-logo-color: #000000;
+            --info-text-color: #000000;
+            --pasta-nome-color: #000000;
+            --pasta-nome-shadow: 0 0 4px rgba(255,255,255,0.6), 0 0 8px rgba(0,0,0,0.1);
+            --info-text-shadow: 0 0 3px rgba(255, 255, 255, 0.7);
+            --card-text-color: #000000;
+            --card-text-preview: #333333;
+            --theme-glow: none;
+            --btn-action-bg: #f1f5f9;
+            --btn-action-hover: #1976d2;
+            --btn-action-color: #1e293b;
+            --btn-action-hover-color: #fff;
+            --menu-bg: #ffffff;
+            --menu-text: #1e293b;
+            --menu-hover: #f1f5f9;
+            --lock-color: #dc2626;
+            --slider-bg: #e2e8f0;
+            --slider-fill: #1976d2;
+            --config-category-bg: #f8fafc;
+            --config-category-text: #64748b;
+            --success-color: #16a34a;
+            --font-color-note: #000000;
+            --card-border-style: solid;
+            --card-border-width: 1px;
+        }
+
+        /* ============================================================
+           TEMA SAKURA
+           ============================================================ */
+        body.theme-sakura {
+            --bg: #fef9fb;
+            --surface: #ffffff;
+            --surface2: #fdf2f5;
+            --text: #3d2c33;
+            --text2: #8b6b78;
+            --border: #f0dce3;
+            --primary: #f08daa;
+            --primary-light: #f7b8c9;
+            --primary-glow: 0 0 18px rgba(240, 141, 170, 0.35);
+            --shadow: 0 2px 8px rgba(180, 140, 150, 0.1);
+            --shadow-lg: 0 6px 20px rgba(180, 140, 150, 0.15);
+            --fab-bg: #f08daa;
+            --checkbox-accent: #f08daa;
+            --header-bg: #fef5f7;
+            --header-border: #f0dce3;
+            --header-text: #3d2c33;
+            --header-icon: #8b6b78;
+            --input-bg: #fdf2f5;
+            --hover-bg: #fdf2f5;
+            --btn-voltar-bg: #fdf2f5;
+            --btn-voltar-text: #3d2c33;
+            --btn-voltar-hover-bg: #f08daa;
+            --btn-voltar-hover-text: #fff;
+            --fixado-border: #f7b8c9;
+            --fixado-glow: 0 0 14px rgba(240, 141, 170, 0.25);
+            --fixado-badge-bg: #f08daa;
+            --fixado-badge-text: #fff;
+            --confetti-primary: #f8bbd0;
+            --confetti-secondary: #f48fb1;
+            --confetti-accent: #fce4ec;
+            --folder-shadow: 0 4px 14px rgba(200, 150, 160, 0.15);
+            --folder-inner: #ffffff;
+            --folder-tab: #f5e0e5;
+            --box-color: #f08daa;
+            --note-logo-color: #000000;
+            --info-text-color: #000000;
+            --pasta-nome-color: #000000;
+            --pasta-nome-shadow: 0 0 4px rgba(255,255,255,0.6), 0 0 8px rgba(0,0,0,0.1);
+            --info-text-shadow: 0 0 3px rgba(255, 255, 255, 0.7);
+            --card-text-color: #000000;
+            --card-text-preview: #333333;
+            --theme-glow: none;
+            --btn-action-bg: #fdf2f5;
+            --btn-action-hover: #f08daa;
+            --btn-action-color: #3d2c33;
+            --btn-action-hover-color: #fff;
+            --menu-bg: #ffffff;
+            --menu-text: #3d2c33;
+            --menu-hover: #fdf2f5;
+            --slider-bg: #f0dce3;
+            --slider-fill: #f08daa;
+            --config-category-bg: #fef5f7;
+            --config-category-text: #8b6b78;
+            --font-color-note: #000000;
+        }
+
+        /* ============================================================
+           TEMA ESCURO
+           ============================================================ */
+        body.theme-escuro {
+            --bg: #1a1a1a;
+            --surface: #252525;
+            --surface2: #303030;
+            --text: #e8e8e8;
+            --text2: #b0b0b0;
+            --border: #3a3a3a;
+            --primary: #9e9e9e;
+            --primary-light: #bdbdbd;
+            --primary-glow: 0 0 14px rgba(158, 158, 158, 0.25);
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.4);
+            --fab-bg: #757575;
+            --fab-color: #fff;
+            --note-default: #252525;
+            --checkbox-accent: #bdbdbd;
+            --header-bg: #202020;
+            --header-border: #3a3a3a;
+            --header-text: #e8e8e8;
+            --header-icon: #b0b0b0;
+            --input-bg: #303030;
+            --hover-bg: #303030;
+            --btn-voltar-bg: #303030;
+            --btn-voltar-text: #e8e8e8;
+            --btn-voltar-hover-bg: #757575;
+            --btn-voltar-hover-text: #fff;
+            --fixado-border: #ffb74d;
+            --fixado-glow: 0 0 14px rgba(255, 183, 77, 0.3);
+            --fixado-badge-bg: #ffb74d;
+            --fixado-badge-text: #1a1a1a;
+            --confetti-primary: #bdbdbd;
+            --confetti-secondary: #9e9e9e;
+            --confetti-accent: #e0e0e0;
+            --folder-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+            --folder-inner: #2a2a2a;
+            --folder-tab: #353535;
+            --box-color: #d0d0d0;
+            --note-logo-color: #ffffff;
+            --info-text-color: #ffffff;
+            --pasta-nome-color: #ffffff;
+            --pasta-nome-shadow: 0 0 4px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.3);
+            --info-text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+            --card-text-color: #ffffff;
+            --card-text-preview: rgba(255, 255, 255, 0.8);
+            --theme-glow: none;
+            --btn-action-bg: #303030;
+            --btn-action-hover: #757575;
+            --btn-action-color: #e8e8e8;
+            --btn-action-hover-color: #fff;
+            --menu-bg: #252525;
+            --menu-text: #e8e8e8;
+            --menu-hover: #303030;
+            --slider-bg: #3a3a3a;
+            --slider-fill: #9e9e9e;
+            --config-category-bg: #202020;
+            --config-category-text: #b0b0b0;
+            --font-color-note: #ffffff;
+        }
+
+        /* ============================================================
+           TEMA NEO
+           ============================================================ */
+        body.theme-neo {
+            --bg: #0d0d14;
+            --surface: #151520;
+            --surface2: #1e1e2e;
+            --text: #e4e0f0;
+            --text2: #9a96b8;
+            --border: #2a2840;
+            --primary: #b44dff;
+            --primary-light: #d080ff;
+            --primary-glow: 0 0 22px rgba(180, 77, 255, 0.5);
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.6);
+            --fab-bg: #00e68a;
+            --fab-color: #0d0d14;
+            --note-default: #151520;
+            --checkbox-accent: #b44dff;
+            --header-bg: #111118;
+            --header-border: #2a2840;
+            --header-text: #e4e0f0;
+            --header-icon: #9a96b8;
+            --input-bg: #1e1e2e;
+            --hover-bg: #1e1e2e;
+            --btn-voltar-bg: #1e1e2e;
+            --btn-voltar-text: #e4e0f0;
+            --btn-voltar-hover-bg: #b44dff;
+            --btn-voltar-hover-text: #fff;
+            --fixado-border: #00e68a;
+            --fixado-glow: 0 0 18px rgba(0, 230, 138, 0.5);
+            --fixado-badge-bg: #00e68a;
+            --fixado-badge-text: #0d0d14;
+            --confetti-primary: #d080ff;
+            --confetti-secondary: #00e68a;
+            --confetti-accent: #b44dff;
+            --folder-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+            --folder-inner: #1a1a28;
+            --folder-tab: #242438;
+            --box-color: #c080ff;
+            --note-logo-color: #ffffff;
+            --info-text-color: #ffffff;
+            --pasta-nome-color: #ffffff;
+            --pasta-nome-shadow: 0 0 4px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.3);
+            --info-text-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+            --card-text-color: #ffffff;
+            --card-text-preview: rgba(255, 255, 255, 0.8);
+            --theme-glow: 0 0 12px rgba(180, 77, 255, 0.25);
+            --btn-action-bg: #1e1e2e;
+            --btn-action-hover: #b44dff;
+            --btn-action-color: #e4e0f0;
+            --btn-action-hover-color: #fff;
+            --menu-bg: #151520;
+            --menu-text: #e4e0f0;
+            --menu-hover: #1e1e2e;
+            --slider-bg: #2a2840;
+            --slider-fill: #b44dff;
+            --config-category-bg: #111118;
+            --config-category-text: #9a96b8;
+            --font-color-note: #ffffff;
+        }
+
+        /* ============================================================
+           RESET E ESTILOS GLOBAIS
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Google Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas para efeitos de fundo */
+        #bgEffectsCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        body.theme-neo #bgEffectsCanvas.active,
+        body.theme-sakura #bgEffectsCanvas.active {
+            opacity: 1;
+        }
+
+        /* Container principal */
+        #app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Canvas para confetes */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Toast de celebração */
+        .celebration-toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            border-radius: 24px;
+            padding: 24px 36px;
+            z-index: 90;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text);
+            box-shadow: var(--shadow-lg), var(--primary-glow);
+            pointer-events: none;
+            animation: celebrationPop 2.5s ease forwards;
+        }
+
+        @keyframes celebrationPop {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            15% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 1;
+            }
+            25% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            75% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================================
+           CABEÇALHO
+           ============================================================ */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            gap: 12px;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--header-border);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            min-height: 58px;
+            transition: all var(--transition);
+        }
+
+        /* Logotipo NoteBox */
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.55rem;
+            letter-spacing: -0.03em;
+            flex-shrink: 0;
+            display: flex;
+            align-items: baseline;
+            gap: 2px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 14px;
+            transition: all var(--transition);
+            position: relative;
+        }
+
+        .logo-text:hover {
+            background: var(--hover-bg);
+        }
+
+        .logo-text:active {
+            transform: scale(0.96);
+        }
+
+        .logo-note {
+            color: var(--note-logo-color);
+        }
+
+        .logo-box {
+            color: var(--box-color);
+            transition: color 0.3s ease;
+        }
+
+        /* Título da pasta no cabeçalho */
+        .pasta-titulo-header {
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: -0.02em;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            color: var(--text);
+        }
+
+        /* Botão Voltar */
+        .btn-voltar-premium {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--btn-voltar-bg);
+            border: 2px solid var(--border);
+            color: var(--btn-voltar-text);
+            padding: 14px 24px;
+            border-radius: 28px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition);
+            flex-shrink: 0;
+            letter-spacing: 0.01em;
+            min-height: 50px;
+        }
+
+        .btn-voltar-premium:hover {
+            background: var(--btn-voltar-hover-bg);
+            color: var(--btn-voltar-hover-text);
+            border-color: var(--btn-voltar-hover-bg);
+            box-shadow: var(--primary-glow);
+            transform: scale(1.04);
+        }
+
+        /* Botões de ação no cabeçalho */
+        .header .btn-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: var(--btn-action-bg);
+            color: var(--btn-action-color);
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            flex-shrink: 0;
+        }
+
+        .header .btn-icon:hover {
+            background: var(--btn-action-hover);
+            color: var(--btn-action-hover-color);
+            box-shadow: var(--primary-glow);
+            transform: scale(1.08);
+        }
+
+        .header .btn-config {
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        /* Caixa de pesquisa */
+        .header .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 280px;
+        }
+
+        .header .search-box input {
+            width: 100%;
+            height: 44px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            padding: 0 44px 0 18px;
+            font-size: 0.95rem;
+            color: var(--text);
+            outline: none;
+            transition: all var(--transition);
+        }
+
+        .header .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.08);
+        }
+
+        .header .search-box .search-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text2);
+            pointer-events: none;
+            font-size: 1rem;
+        }
+
+        /* ============================================================
+           CONTEÚDO PRINCIPAL
+           ============================================================ */
+        .main-content {
+            flex: 1;
+            padding: 16px 14px;
+            overflow-y: auto;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            transition: all var(--transition);
+        }
+
+        /* ============================================================
+           GRADE DE PASTAS
+           ============================================================ */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px 8px;
+            align-items: start;
+            justify-items: center;
+        }
+
+        @media (min-width: 420px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 14px 10px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+                gap: 16px 12px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+                gap: 18px 14px;
+            }
+        }
+
+        /* ============================================================
+           CARD DE PASTA
+           ============================================================ */
+        .pasta-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+            padding: 4px;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 180px;
+        }
+
+        .pasta-wrapper:hover .pasta-folder-svg {
+            transform: translateY(-4px);
+            filter: brightness(1.05);
+        }
+
+        /* Container do ícone da pasta */
+        .pasta-folder-container {
+            position: relative;
+            width: 100px;
+            height: 78px;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 420px) {
+            .pasta-folder-container {
+                width: 115px;
+                height: 90px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .pasta-folder-container {
+                width: 130px;
+                height: 100px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .pasta-folder-container {
+                width: 140px;
+                height: 108px;
+            }
+        }
+
+        /* Sombra abaixo da pasta */
+        .folder-shadow-el {
+            position: absolute;
+            bottom: 1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 72%;
+            height: 12px;
+            background: rgba(0, 0, 0, 0.18);
+            border-radius: 50%;
+            transition: all var(--transition);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* SVG da pasta */
+        .pasta-folder-svg {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            transition: all var(--transition);
+            filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.12));
+        }
+
+        /* Emoji sobre a pasta */
+        .folder-emoji-text {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+            z-index: 2;
+            pointer-events: none;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+            transition: all var(--transition);
+        }
+
+        @media (min-width: 420px) {
+            .folder-emoji-text {
+                font-size: 2rem;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .folder-emoji-text {
+                font-size: 2.3rem;
+            }
+        }
+
+        /* Cadeado para pastas trancadas */
+        .folder-lock-badge {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            font-size: 1rem;
+            z-index: 3;
+            background: var(--lock-color);
+            color: #fff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Nome da pasta */
+        .pasta-nome-label {
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-align: center;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            color: var(--pasta-nome-color);
+            text-shadow: var(--pasta-nome-shadow);
+        }
+
+        /* Informações da pasta */
+        .pasta-info-label {
+            font-size: 0.68rem;
+            color: var(--info-text-color);
+            font-weight: 600;
+            text-shadow: var(--info-text-shadow);
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        /* Badge de pasta fixada */
+        .fixada-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--fixado-badge-bg);
+            color: var(--fixado-badge-text);
+            border-radius: 12px;
+            padding: 2px 9px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            z-index: 5;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ============================================================
+           CARDS DE NOTAS (DENTRO DA PASTA)
+           ============================================================ */
+        .notes-grid-inner {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 10px;
+        }
+
+        @media (max-width: 500px) {
+            .notes-grid-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--note-default);
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: var(--shadow);
+            border: var(--card-border-width) var(--card-border-style) var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 110px;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .card .card-title {
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+
+        .card .card-preview {
+            font-size: 0.85rem;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .card .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 0.72rem;
+            color: var(--info-text-color);
+            font-weight: 600;
+            text-shadow: var(--info-text-shadow);
+        }
+
+        .card.pinned {
+            border-left: 4px solid var(--fixado-border);
+        }
+
+        /* ============================================================
+           BOTÃO FLUTUANTE (FAB)
+           ============================================================ */
+        .fab-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .fab-btn {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--fab-bg);
+            color: var(--fab-color);
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 41;
+            font-weight: 300;
+            line-height: 1;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.07);
+            box-shadow: var(--primary-glow), var(--shadow-lg);
+        }
+
+        .fab-btn.active {
+            transform: rotate(45deg);
+        }
+
+        .fab-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: all var(--transition);
+            margin-bottom: 8px;
+        }
+
+        .fab-menu.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .fab-menu-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            white-space: nowrap;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fab-menu-item:hover {
+            background: var(--hover-bg);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ============================================================
+           EDITOR EM TELA CHEIA
+           ============================================================ */
+        .editor-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .editor-header {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            gap: 10px;
+            border-bottom: 1px solid var(--header-border);
+            flex-wrap: wrap;
+            min-height: 52px;
+            background: var(--header-bg);
+        }
+
+        .editor-header .btn-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: var(--btn-action-bg);
+            color: var(--btn-action-color);
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            flex-shrink: 0;
+        }
+
+        .editor-header .btn-icon:hover {
+            background: var(--btn-action-hover);
+            color: var(--btn-action-hover-color);
+            box-shadow: var(--primary-glow);
+            transform: scale(1.08);
+        }
+
+        .editor-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .editor-body input.title-input {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            outline: none;
+            margin-bottom: 12px;
+            width: 100%;
+            padding: 10px 0;
+            min-height: 52px;
+        }
+
+        .editor-body textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 1.05rem;
+            resize: none;
+            outline: none;
+            line-height: 1.7;
+            font-family: inherit;
+            padding: 6px 0;
+            min-height: 180px;
+        }
+
+        /* Botão circular de cor */
+        .color-picker-btn {
+            background: var(--surface2);
+            border: 2px solid var(--border);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all var(--transition);
+            padding: 0;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .color-picker-btn .color-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .color-picker-btn:hover {
+            border-color: var(--primary);
+            box-shadow: var(--primary-glow);
+            transform: scale(1.12);
+        }
+
+        /* ============================================================
+           CHECKLIST
+           ============================================================ */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--checkbox-accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checklist-item .item-text {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            padding: 6px 4px;
+            border-radius: 4px;
+            min-height: 40px;
+        }
+
+        .checklist-item .item-text:focus {
+            background: var(--input-bg);
+        }
+
+        .checklist-item.concluido .item-text {
+            text-decoration: line-through;
+            color: var(--text2);
+        }
+
+        .drag-handle {
+            cursor: grab;
+            color: var(--text2);
+            font-size: 1.2rem;
+            padding: 0 3px;
+            user-select: none;
+        }
+
+        .add-item-btn {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 20px;
+            border: 2px dashed var(--border);
+            background: transparent;
+            color: var(--text2);
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            transition: all var(--transition);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .add-item-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--hover-bg);
+        }
+
+        /* ============================================================
+           MODAIS
+           ============================================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 70;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--modal-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            transition: transform var(--transition);
+            transform: translateY(20px);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0);
+        }
+
+        .modal h3 {
+            margin-bottom: 16px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .modal .input-premium {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text);
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            outline: none;
+            transition: all var(--transition);
+            min-height: 54px;
+            font-weight: 600;
+        }
+
+        .modal .input-premium:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.06);
+        }
+
+        .modal .input-senha {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text);
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            outline: none;
+            transition: all var(--transition);
+            min-height: 54px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+        }
+
+        .modal .input-senha:focus {
+            border-color: var(--lock-color);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.08);
+        }
+
+        /* Grade de cores */
+        .modal .color-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+            justify-items: center;
+        }
+
+        .modal .color-row-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+            margin-top: 12px;
+            grid-column: 1 / -1;
+        }
+
+        .modal .color-option {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all var(--transition);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+
+        .modal .color-option:hover {
+            transform: scale(1.18);
+        }
+
+        .modal .color-option.selected {
+            border-color: #000;
+            box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.06);
+        }
+
+        .modal .color-custom-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            border-radius: 14px;
+            border: 2px dashed var(--border);
+            background: transparent;
+            color: var(--text2);
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: all var(--transition);
+            margin-bottom: 12px;
+        }
+
+        .modal .color-custom-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--hover-bg);
+        }
+
+        .modal .color-hex-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .modal .color-hex-row input[type="text"] {
+            flex: 1;
+            margin-bottom: 0;
+            font-family: monospace;
+            text-align: center;
+            font-size: 1rem;
+            min-height: 48px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text);
+            outline: none;
+        }
+
+        .modal .color-hex-row input[type="color"] {
+            width: 52px;
+            height: 52px;
+            padding: 2px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .modal .btn {
+            padding: 16px 24px;
+            border-radius: 22px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition);
+            width: 100%;
+            font-size: 1.05rem;
+            margin-top: 8px;
+        }
+
+        .modal .btn:hover {
+            background: var(--primary-light);
+            box-shadow: var(--primary-glow);
+            transform: translateY(-1px);
+        }
+
+        .modal .btn-lock {
+            background: var(--lock-color);
+        }
+
+        .modal .btn-lock:hover {
+            background: #ef4444;
+            box-shadow: 0 0 18px rgba(220, 38, 38, 0.4);
+        }
+
+        .modal select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            outline: none;
+            font-weight: 600;
+            cursor: pointer;
+            min-height: 50px;
+        }
+
+        .modal .senha-error {
+            color: var(--lock-color);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        /* ============================================================
+           GALERIA DE EMOJIS
+           ============================================================ */
+        .emoji-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 12px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .emoji-category-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 2px;
+        }
+
+        .emoji-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .emoji-option {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background: var(--input-bg);
+            transition: all var(--transition);
+        }
+
+        .emoji-option:hover {
+            border-color: var(--primary);
+            background: var(--hover-bg);
+            transform: scale(1.12);
+        }
+
+        .emoji-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            box-shadow: var(--primary-glow);
+        }
+
+        .emoji-preview-large {
+            font-size: 3rem;
+            text-align: center;
+            padding: 14px;
+            border-radius: 18px;
+            background: var(--input-bg);
+            margin-bottom: 10px;
+            border: 2px solid var(--border);
+        }
+
+        /* ============================================================
+           TOGGLE SWITCH
+           ============================================================ */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: var(--border);
+            border-radius: 28px;
+            transition: all var(--transition);
+        }
+
+        .toggle-slider:before {
+            content: "";
+            position: absolute;
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: all var(--transition);
+        }
+
+        input:checked+.toggle-slider {
+            background: var(--primary);
+        }
+
+        input:checked+.toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        /* ============================================================
+           SLIDER
+           ============================================================ */
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            margin: 8px 0;
+        }
+
+        .slider-input {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--slider-bg);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .slider-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--slider-fill);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            border: 2px solid #fff;
+        }
+
+        .slider-value {
+            min-width: 70px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text);
+            background: var(--input-bg);
+            border-radius: 12px;
+            padding: 6px 12px;
+        }
+
+        /* ============================================================
+           MENU DE CONTEXTO
+           ============================================================ */
+        .context-menu {
+            position: fixed;
+            background: var(--menu-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            z-index: 80;
+            padding: 10px 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 230px;
+            animation: menuIn 0.18s ease;
+        }
+
+        @keyframes menuIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92) translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .context-menu button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border: none;
+            background: transparent;
+            color: var(--menu-text);
+            font-size: 0.95rem;
+            border-radius: 14px;
+            cursor: pointer;
+            text-align: left;
+            font-weight: 600;
+            transition: all var(--transition);
+            letter-spacing: 0.01em;
+        }
+
+        .context-menu button:hover {
+            background: var(--menu-hover);
+            color: var(--primary);
+            transform: translateX(2px);
+        }
+
+        .context-menu button .menu-icon {
+            font-size: 1.3rem;
+            width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+           ESTADO VAZIO
+           ============================================================ */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text2);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           CONFIGURAÇÕES
+           ============================================================ */
+        .config-section {
+            margin-bottom: 24px;
+        }
+
+        .config-section-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--config-category-text);
+            margin-bottom: 10px;
+            padding: 8px 14px;
+            background: var(--config-category-bg);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .config-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .config-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 15px 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all var(--transition);
+        }
+
+        .config-item:hover {
+            border-color: var(--primary);
+            background: var(--hover-bg);
+        }
+
+        .theme-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 18px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all var(--transition);
+        }
+
+        .theme-option.selected {
+            border-color: var(--primary);
+            background: var(--hover-bg);
+            box-shadow: var(--primary-glow);
+        }
+
+        .theme-option .theme-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 16px 0;
+        }
+
+        ::placeholder {
+            color: #999;
+        }
+
+        /* ============================================================
+           ITENS ARQUIVADOS
+           ============================================================ */
+        .archive-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            margin-bottom: 8px;
+            gap: 10px;
+            flex-wrap: wrap;
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+
+        .archive-item:hover {
+            border-color: var(--primary);
+        }
+
+        .btn-sm {
+            padding: 12px 18px;
+            border-radius: 20px;
+            border: none;
+            background: var(--surface2);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all var(--transition);
+        }
+
+        .btn-sm:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: #f87171;
+        }
+
+        .btn-restore {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-restore:hover {
+            background: var(--primary-light);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Canvas para efeitos de fundo (pétalas / neon) -->
+    <canvas id="bgEffectsCanvas"></canvas>
+
+    <!-- Canvas para confetes de celebração -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Container principal da aplicação -->
+    <div id="app"></div>
+
+    <script>
+        (function() {
+
+            // ============================================================
+            // CONSTANTES E DADOS INICIAIS
+            // ============================================================
+
+            // Chaves do localStorage
+            const STORAGE_KEY = 'noteBoxDataV12';
+            const THEME_KEY = 'noteBoxThemeV12';
+            const SETTINGS_KEY = 'noteBoxSettingsV12';
+
+            // Paleta de cores baseada no tema
+            const THEME_COLORS_BASE = {
+                claro: ['#e3f2fd', '#bbdefb', '#90caf9', '#64b5f6', '#42a5f5', '#2196f3', '#1976d2', '#0d47a1'],
+                sakura: ['#fce4ec', '#f8bbd0', '#f48fb1', '#f06292', '#ec407a', '#e91e63', '#c2185b', '#ad1457'],
+                escuro: ['#eceff1', '#cfd8dc', '#b0bec5', '#90a4ae', '#78909c', '#607d8b', '#546e7a', '#37474f'],
+                neo: [
+                    '#ede7f6', '#d1c4e9', '#b39ddb', '#9575cd', '#7e57c2', '#673ab7', '#4a148c',
+                    '#e8f5e9', '#c8e6c9', '#a5d6a7', '#81c784', '#66bb6a', '#43a047', '#1b5e20'
+                ],
+            };
+
+            // Cores vivas para a paleta
+            const COLOR_PALETTE_VIVAS = [
+                '#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4',
+                '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722',
+                '#795548', '#607d8b', '#9e9e9e', '#000000', '#ffffff', '#ff1744', '#d500f9', '#651fff',
+                '#2979ff', '#00e5ff', '#00e676', '#ffea00', '#ff9100', '#ff3d00',
+            ];
+
+            // Cores suaves para a paleta
+            const COLOR_PALETTE_SUAVES = [
+                '#ffcdd2', '#f8bbd0', '#e1bee7', '#d1c4e9', '#c5cae9', '#bbdefb', '#b3e5fc', '#b2ebf2',
+                '#b2dfdb', '#c8e6c9', '#dcedc8', '#f0f4c3', '#fff9c4', '#ffecb3', '#ffe0b2', '#ffccbc',
+                '#d7ccc8', '#cfd8dc', '#f5f5f5', '#efebe9', '#fce4ec', '#f3e5f5', '#ede7f6', '#e8eaf6',
+                '#e3f2fd', '#e1f5fe', '#e0f7fa', '#e0f2f1', '#e8f5e9', '#f1f8e9', '#f9fbe7', '#fff8e1',
+                '#fff3e0', '#fbe9e7', '#efebe9',
+            ];
+
+            // Emojis categorizados para o seletor
+            const EMOJI_CATEGORIES = [
+                { label: 'Trabalho', emojis: ['💼', '📊', '📈', '📝', '📁', '🗂️', '📋', '💻', '🖥️', '📱'] },
+                { label: 'Estudos', emojis: ['📚', '🎓', '📖', '✏️', '📒', '📐', '🔬', '📌', '🏫', '💡'] },
+                { label: 'Casa', emojis: ['🏠', '🏡', '🛋️', '🔑', '🪴', '🛏️', '🚿', '🍽️', '🧹', '🛒'] },
+                { label: 'Tecnologia', emojis: ['💻', '🖥️', '📱', '⚙️', '🔌', '🎧', '📷', '🖨️', '⌨️', '🖱️'] },
+                { label: 'Lazer', emojis: ['🎮', '🎲', '🎸', '🎵', '🎬', '🎨', '🎭', '🎪', '🎯', '🧩'] },
+                { label: 'Esportes', emojis: ['⚽', '🏀', '🎾', '🚴', '🏊', '🏋️', '🤸', '🏃', '🧘', '🥇'] },
+                { label: 'Veículos', emojis: ['🚗', '🏍️', '🚚', '⛽', '🚌', '🚲', '✈️', '🚢', '🚁', '🛴'] },
+                { label: 'Comida', emojis: ['🍔', '🍕', '☕', '🍺', '🍰', '🍣', '🥗', '🍩', '🧁', '🥂'] },
+                { label: 'Dinheiro', emojis: ['💰', '💵', '💳', '📈', '💎', '🪙', '🏦', '💸', '🤑', '📉'] },
+                { label: 'Viagem', emojis: ['✈️', '🚢', '🗺️', '🏖️', '🏔️', '🏝️', '🧳', '🌍', '🗽', '🎒'] },
+                { label: 'Ideias', emojis: ['💡', '🚀', '⭐', '🔥', '🌈', '✨', '🌟', '💭', '🎯', '🏆'] },
+                { label: 'Pessoal', emojis: ['😀', '❤️', '🌸', '🎂', '🎁', '📸', '🐱', '🐶', '🌻', '🍀'] },
+            ];
+
+            // Mapa de pastas desbloqueadas com timestamp
+            let pastasDesbloqueadas = new Map();
+
+            // ============================================================
+            // FUNÇÕES UTILITÁRIAS
+            // ============================================================
+
+            /** Verifica se uma string é um emoji válido */
+            function isEmoji(str) {
+                if (!str || str.length === 0) return false;
+                const trimmed = str.trim();
+                if (trimmed.length > 4) return false;
+                const emojiRegex =
+                    /^(\p{Emoji_Presentation}|\p{Emoji}\uFE0F|\p{Emoji_Modifier_Base}\p{Emoji_Modifier}?|[\u{1F3FB}-\u{1F3FF}]|\u{200D}|\u{20E3}|\u{FE0F})+$/u;
+                return emojiRegex.test(trimmed);
+            }
+
+            /** Clareia uma cor hexadecimal */
+            function lightenColor(hex, amount = 12) {
+                const r = Math.min(255, parseInt(hex.slice(1, 3), 16) + amount);
+                const g = Math.min(255, parseInt(hex.slice(3, 5), 16) + amount);
+                const b = Math.min(255, parseInt(hex.slice(5, 7), 16) + amount);
+                return '#' + [r, g, b].map(c => c.toString(16).padStart(2, '0')).join('');
+            }
+
+            /** Codifica a senha em base64 */
+            function hashSenha(senha) {
+                return btoa(senha);
+            }
+
+            /** Verifica se a senha confere com o hash */
+            function verificarSenha(hash, senha) {
+                try {
+                    return atob(hash) === senha;
+                } catch (e) {
+                    return hash === senha;
+                }
+            }
+
+            /** Retorna as cores base do tema atual */
+            function getThemeColors(theme) {
+                return THEME_COLORS_BASE[theme] || THEME_COLORS_BASE['claro'];
+            }
+
+            /** Gera ID único */
+            function generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2, 6);
+            }
+
+            /** Retorna timestamp ISO */
+            function nowISO() {
+                return new Date().toISOString();
+            }
+
+            /** Escapa HTML para evitar XSS */
+            function escapeHtml(t) {
+                if (!t) return '';
+                return t
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            /** Debounce para funções */
+            function debounce(f, w) {
+                let t;
+                return function(...a) {
+                    clearTimeout(t);
+                    t = setTimeout(() => f.apply(this, a), w);
+                };
+            }
+
+            // ============================================================
+            // ESTADO GLOBAL DA APLICAÇÃO
+            // ============================================================
+
+            let state = {
+                pastas: [],
+                currentView: 'home',
+                currentPastaId: null,
+                currentItemId: null,
+                searchTerm: '',
+                showArquivadas: false,
+                theme: 'claro',
+                animacoesConclusao: true,
+                animacoesVisuais: true,
+                tempoPressLonga: 5,
+                tempoReautenticacao: 0,
+            };
+
+            // ============================================================
+            // SISTEMA DE CONFETES E ANIMAÇÕES
+            // ============================================================
+
+            const confettiCanvas = document.getElementById('confettiCanvas');
+            const ctx = confettiCanvas.getContext('2d');
+
+            const bgCanvas = document.getElementById('bgEffectsCanvas');
+            const bgCtx = bgCanvas.getContext('2d');
+
+            let confettiParticles = [];
+            let confettiAnimationId = null;
+            let bgParticles = [];
+            let bgAnimationId = null;
+            let confettiColors = ['#42a5f5', '#1976d2', '#90caf9'];
+
+            /** Atualiza as cores dos confetes com base no tema */
+            function updateConfettiColors() {
+                const style = getComputedStyle(document.body);
+                confettiColors = [
+                    style.getPropertyValue('--confetti-primary').trim() || '#42a5f5',
+                    style.getPropertyValue('--confetti-secondary').trim() || '#1976d2',
+                    style.getPropertyValue('--confetti-accent').trim() || '#90caf9',
+                    style.getPropertyValue('--primary').trim() || '#1976d2',
+                ];
+            }
+
+            /** Redimensiona os canvases */
+            function resizeCanvas() {
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+                bgCanvas.width = window.innerWidth;
+                bgCanvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // --- Partícula de confete ---
+            class ConfettiParticle {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = Math.random() * confettiCanvas.width;
+                    this.y = -20 - Math.random() * 100;
+                    this.size = Math.random() * 8 + 4;
+                    this.speedY = Math.random() * 3 + 2;
+                    this.speedX = (Math.random() - 0.5) * 2;
+                    this.rotation = Math.random() * 360;
+                    this.rotationSpeed = (Math.random() - 0.5) * 10;
+                    this.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                    this.opacity = 1;
+                    this.shape = Math.random() > 0.5 ? 'rect' : 'circle';
+                    this.wobble = Math.random() * Math.PI * 2;
+                    this.wobbleSpeed = Math.random() * 0.05 + 0.02;
+                }
+
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(this.wobble) * 0.8;
+                    this.wobble += this.wobbleSpeed;
+                    this.rotation += this.rotationSpeed;
+                    this.opacity -= 0.004;
+
+                    if (this.y > confettiCanvas.height + 30 || this.opacity <= 0) {
+                        this.reset();
+                        this.y = -20;
+                        this.opacity = 1;
+                    }
+                }
+
+                draw(ctx) {
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, this.opacity);
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate((this.rotation * Math.PI) / 180);
+                    ctx.fillStyle = this.color;
+
+                    if (this.shape === 'rect') {
+                        ctx.fillRect(-this.size / 2, -this.size / 4, this.size, this.size / 2);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    ctx.restore();
+                }
+            }
+
+            // --- Partícula neon (tema Neo) ---
+            class NeoParticle {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = Math.random() * bgCanvas.width;
+                    this.y = Math.random() * bgCanvas.height;
+                    this.size = Math.random() * 1.5 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.3;
+                    this.speedY = (Math.random() - 0.5) * 0.3;
+                    this.opacity = Math.random() * 0.4 + 0.1;
+                    this.color = Math.random() > 0.5 ? '#b44dff' : '#00e68a';
+                    this.pulse = Math.random() * Math.PI * 2;
+                    this.pulseSpeed = Math.random() * 0.02 + 0.005;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.pulse += this.pulseSpeed;
+
+                    if (this.x < -10) this.x = bgCanvas.width + 10;
+                    if (this.x > bgCanvas.width + 10) this.x = -10;
+                    if (this.y < -10) this.y = bgCanvas.height + 10;
+                    if (this.y > bgCanvas.height + 10) this.y = -10;
+                }
+
+                draw(ctx) {
+                    const alpha = this.opacity + Math.sin(this.pulse) * 0.15;
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = Math.max(0.05, Math.min(0.5, alpha));
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // --- Pétala de cerejeira (tema Sakura) ---
+            class SakuraPetal {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = Math.random() * bgCanvas.width;
+                    this.y = -30 - Math.random() * bgCanvas.height;
+                    this.size = Math.random() * 6 + 4;
+                    this.speedY = Math.random() * 0.6 + 0.3;
+                    this.speedX = (Math.random() - 0.5) * 0.4;
+                    this.rotation = Math.random() * 360;
+                    this.rotationSpeed = (Math.random() - 0.5) * 1.5;
+                    this.opacity = Math.random() * 0.5 + 0.35;
+                    this.wobble = Math.random() * Math.PI * 2;
+                    this.wobbleSpeed = Math.random() * 0.01 + 0.005;
+                    this.pinkTone = Math.random() > 0.5 ? '#f8bbd0' : '#fce4ec';
+
+                    if (Math.random() > 0.7) this.pinkTone = '#f48fb1';
+                }
+
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(this.wobble) * 0.5;
+                    this.wobble += this.wobbleSpeed;
+                    this.rotation += this.rotationSpeed;
+
+                    if (this.y > bgCanvas.height + 40) {
+                        this.reset();
+                        this.y = -30;
+                    }
+
+                    if (this.x < -20) this.x = bgCanvas.width + 20;
+                    if (this.x > bgCanvas.width + 20) this.x = -20;
+                }
+
+                draw(ctx) {
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0.15, this.opacity);
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate((this.rotation * Math.PI) / 180);
+                    ctx.fillStyle = this.pinkTone;
+
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+                    ctx.beginPath();
+                    ctx.ellipse(this.size * 0.2, -this.size * 0.1, this.size * 0.3, this.size * 0.15, 0.4, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.restore();
+                }
+            }
+
+            /** Inicia efeitos de fundo do tema Neo */
+            function iniciarNeoBg() {
+                bgParticles = [];
+                for (let i = 0; i < 80; i++) bgParticles.push(new NeoParticle());
+                if (bgAnimationId) cancelAnimationFrame(bgAnimationId);
+                animateNeoBg();
+                bgCanvas.classList.add('active');
+            }
+
+            function animateNeoBg() {
+                bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+                bgCtx.globalAlpha = 0.05;
+                bgCtx.strokeStyle = '#b44dff';
+                bgCtx.lineWidth = 0.5;
+                const gs = 60;
+
+                for (let x = gs; x < bgCanvas.width; x += gs) {
+                    bgCtx.beginPath();
+                    bgCtx.moveTo(x, 0);
+                    bgCtx.lineTo(x, bgCanvas.height);
+                    bgCtx.stroke();
+                }
+
+                for (let y = gs; y < bgCanvas.height; y += gs) {
+                    bgCtx.beginPath();
+                    bgCtx.moveTo(0, y);
+                    bgCtx.lineTo(bgCanvas.width, y);
+                    bgCtx.stroke();
+                }
+
+                bgCtx.globalAlpha = 1;
+                bgParticles.forEach(p => {
+                    p.update();
+                    p.draw(bgCtx);
+                });
+
+                bgAnimationId = requestAnimationFrame(animateNeoBg);
+            }
+
+            /** Inicia efeitos de fundo do tema Sakura */
+            function iniciarSakuraBg() {
+                bgParticles = [];
+                for (let i = 0; i < 50; i++) bgParticles.push(new SakuraPetal());
+                if (bgAnimationId) cancelAnimationFrame(bgAnimationId);
+                animateSakuraBg();
+                bgCanvas.classList.add('active');
+            }
+
+            function animateSakuraBg() {
+                bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+                bgParticles.forEach(p => {
+                    p.update();
+                    p.draw(bgCtx);
+                });
+                bgAnimationId = requestAnimationFrame(animateSakuraBg);
+            }
+
+            /** Para todos os efeitos de fundo */
+            function pararBgEffects() {
+                if (bgAnimationId) {
+                    cancelAnimationFrame(bgAnimationId);
+                    bgAnimationId = null;
+                }
+                bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+                bgParticles = [];
+                bgCanvas.classList.remove('active');
+            }
+
+            /** Inicia animação de confetes */
+            function iniciarConfetti() {
+                updateConfettiColors();
+                confettiParticles = [];
+                for (let i = 0; i < 120; i++) {
+                    const p = new ConfettiParticle();
+                    p.y = Math.random() * confettiCanvas.height * 0.6;
+                    confettiParticles.push(p);
+                }
+                if (confettiAnimationId) cancelAnimationFrame(confettiAnimationId);
+                animateConfetti();
+                setTimeout(pararConfetti, 2800);
+            }
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                let ativas = 0;
+                confettiParticles.forEach(p => {
+                    p.update();
+                    p.draw(ctx);
+                    if (p.opacity > 0 && p.y < confettiCanvas.height + 50) ativas++;
+                });
+
+                if (ativas > 0) {
+                    confettiAnimationId = requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    confettiAnimationId = null;
+                }
+            }
+
+            function pararConfetti() {
+                if (confettiAnimationId) {
+                    cancelAnimationFrame(confettiAnimationId);
+                    confettiAnimationId = null;
+                }
+                ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                confettiParticles = [];
+            }
+
+            /** Exibe mensagem de celebração */
+            function mostrarCelebracao() {
+                const mensagens = [
+                    '🎉 Checklist concluída!',
+                    '✅ Tudo concluído!',
+                    '🌟 Excelente trabalho!',
+                    '🎊 Tarefa finalizada!',
+                    '✨ Você conseguiu!',
+                ];
+                const toast = document.createElement('div');
+                toast.className = 'celebration-toast';
+                toast.textContent = mensagens[Math.floor(Math.random() * mensagens.length)];
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    if (document.body.contains(toast)) document.body.removeChild(toast);
+                }, 2600);
+            }
+
+            /** Celebra a conclusão de uma checklist */
+            function celebrarConclusao() {
+                if (!state.animacoesConclusao) return;
+                iniciarConfetti();
+                mostrarCelebracao();
+            }
+
+            // ============================================================
+            // GERENCIAMENTO DE AUTENTICAÇÃO TEMPORÁRIA
+            // ============================================================
+
+            function isPastaAutenticada(pastaId) {
+                if (!pastasDesbloqueadas.has(pastaId)) return false;
+                if (state.tempoReautenticacao === 0) return true;
+
+                const timestamp = pastasDesbloqueadas.get(pastaId);
+                const expirado = (Date.now() - timestamp) > (state.tempoReautenticacao * 1000);
+
+                if (expirado) {
+                    pastasDesbloqueadas.delete(pastaId);
+                    return false;
+                }
+
+                return true;
+            }
+
+            function autenticarPasta(pastaId) {
+                pastasDesbloqueadas.set(pastaId, Date.now());
+            }
+
+            function removerAutenticacaoPasta(pastaId) {
+                pastasDesbloqueadas.delete(pastaId);
+            }
+
+            // ============================================================
+            // PERSISTÊNCIA DE DADOS
+            // ============================================================
+
+            function loadState() {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                const oldSaved =
+                    localStorage.getItem('noteBoxDataV11') ||
+                    localStorage.getItem('noteBoxDataV10') ||
+                    localStorage.getItem('noteBoxDataV9') ||
+                    localStorage.getItem('noteBoxDataV8') ||
+                    localStorage.getItem('noteBoxDataV7') ||
+                    localStorage.getItem('noteBoxDataV6') ||
+                    localStorage.getItem('noteBoxDataV5') ||
+                    localStorage.getItem('noteBoxDataV4') ||
+                    localStorage.getItem('noteBoxDataV3') ||
+                    localStorage.getItem('noteBoxDataV2') ||
+                    localStorage.getItem('noteBoxDataV1') ||
+                    localStorage.getItem('keepPastasDataV10');
+
+                const dataSource = saved || oldSaved;
+
+                if (dataSource) {
+                    try {
+                        const parsed = JSON.parse(dataSource);
+                        state.pastas = parsed.pastas || [];
+                    } catch (e) {
+                        state.pastas = [];
+                    }
+                }
+
+                // Garantir estrutura correta dos dados
+                state.pastas.forEach(p => {
+                    if (!p.itens) p.itens = [];
+                    if (!p.cor) p.cor = '#e8f0fe';
+                    if (p.fixado === undefined) p.fixado = false;
+                    if (p.arquivado === undefined) p.arquivado = false;
+                    if (p.trancada === undefined) p.trancada = false;
+                    if (!p.emoji) p.emoji = '📁';
+                    if (!isEmoji(p.emoji)) p.emoji = '📁';
+                    if (p.trancada && p.senha && p.senha.length < 20) p.senha = hashSenha(p.senha);
+
+                    p.itens.forEach(item => {
+                        if (item.tipo === 'checklist' && !item.itens) item.itens = [];
+                        if (item.arquivado === undefined) item.arquivado = false;
+                        if (!item.cor) item.cor = '#ffffff';
+                        if (item.celebrado === undefined) item.celebrado = false;
+                        if (!item.modo) item.modo = 'padrao';
+                        if (item.dataReinicio === undefined) item.dataReinicio = null;
+                        if (!item.corFonte) item.corFonte = '#000000';
+                    });
+                });
+
+                // Carregar tema
+                const savedTheme =
+                    localStorage.getItem(THEME_KEY) ||
+                    localStorage.getItem('noteBoxThemeV11') ||
+                    localStorage.getItem('noteBoxThemeV10') ||
+                    localStorage.getItem('noteBoxThemeV9') ||
+                    localStorage.getItem('noteBoxThemeV8') ||
+                    localStorage.getItem('noteBoxThemeV7') ||
+                    localStorage.getItem('noteBoxThemeV6') ||
+                    localStorage.getItem('noteBoxThemeV5') ||
+                    localStorage.getItem('noteBoxThemeV4') ||
+                    localStorage.getItem('noteBoxThemeV3') ||
+                    localStorage.getItem('noteBoxThemeV2') ||
+                    localStorage.getItem('noteBoxThemeV1') ||
+                    localStorage.getItem('keepPastasThemeV10');
+
+                if (savedTheme && ['sakura', 'claro', 'escuro', 'neo'].includes(savedTheme)) {
+                    state.theme = savedTheme;
+                } else {
+                    state.theme = 'claro';
+                }
+
+                // Carregar configurações
+                const savedSettings =
+                    localStorage.getItem(SETTINGS_KEY) ||
+                    localStorage.getItem('noteBoxSettingsV11') ||
+                    localStorage.getItem('noteBoxSettingsV10') ||
+                    localStorage.getItem('noteBoxSettingsV9') ||
+                    localStorage.getItem('noteBoxSettingsV8') ||
+                    localStorage.getItem('noteBoxSettingsV7') ||
+                    localStorage.getItem('noteBoxSettingsV6') ||
+                    localStorage.getItem('noteBoxSettingsV5') ||
+                    localStorage.getItem('noteBoxSettingsV4') ||
+                    localStorage.getItem('noteBoxSettingsV3') ||
+                    localStorage.getItem('noteBoxSettingsV2') ||
+                    localStorage.getItem('noteBoxSettingsV1') ||
+                    localStorage.getItem('keepPastasSettingsV10');
+
+                if (savedSettings) {
+                    try {
+                        const s = JSON.parse(savedSettings);
+                        if (s.animacoesConclusao !== undefined) state.animacoesConclusao = s.animacoesConclusao;
+                        if (s.animacoesVisuais !== undefined) state.animacoesVisuais = s.animacoesVisuais;
+                        if (s.tempoPressLonga !== undefined) state.tempoPressLonga = Math.min(5, Math.max(0, s
+                            .tempoPressLonga || 5));
+                        if (s.tempoReautenticacao !== undefined) state.tempoReautenticacao = Math.min(30, Math.max(0, s
+                            .tempoReautenticacao || 0));
+                    } catch (e) {}
+                }
+            }
+
+            function saveState() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ pastas: state.pastas }));
+            }
+
+            function saveSettings() {
+                localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+                    animacoesConclusao: state.animacoesConclusao,
+                    animacoesVisuais: state.animacoesVisuais,
+                    tempoPressLonga: state.tempoPressLonga,
+                    tempoReautenticacao: state.tempoReautenticacao,
+                }));
+            }
+
+            function saveTheme() {
+                localStorage.setItem(THEME_KEY, state.theme);
+                applyTheme(state.theme);
+            }
+
+            function applyTheme(theme) {
+                document.body.className = '';
+                if (theme === 'sakura') document.body.classList.add('theme-sakura');
+                else if (theme === 'escuro') document.body.classList.add('theme-escuro');
+                else if (theme === 'neo') document.body.classList.add('theme-neo');
+
+                updateConfettiColors();
+                pararBgEffects();
+
+                if (state.animacoesVisuais) {
+                    if (theme === 'neo') iniciarNeoBg();
+                    else if (theme === 'sakura') iniciarSakuraBg();
+                }
+            }
+
+            // ============================================================
+            // ACESSO A DADOS
+            // ============================================================
+
+            function getPastaById(id) {
+                return state.pastas.find(p => p.id === id);
+            }
+
+            function getItemById(pastaId, itemId) {
+                const p = getPastaById(pastaId);
+                return p ? p.itens.find(i => i.id === itemId) : null;
+            }
+
+            // ============================================================
+            // LÓGICA DE CHECKLISTS
+            // ============================================================
+
+            function verificarReinicioChecklist(checklist) {
+                if (!checklist || checklist.modo !== 'reiniciar') return;
+                const hoje = new Date().toLocaleDateString('pt-BR');
+                if (checklist.dataReinicio && checklist.dataReinicio !== hoje) {
+                    checklist.itens.forEach(i => i.concluido = false);
+                    checklist.celebrado = false;
+                    checklist.dataReinicio = hoje;
+                    saveState();
+                }
+                if (!checklist.dataReinicio) checklist.dataReinicio = hoje;
+            }
+
+            function verificarConclusaoChecklist(checklist) {
+                if (!checklist || checklist.tipo !== 'checklist') return false;
+                if (!checklist.itens || checklist.itens.length === 0) return false;
+                const todosConcluidos = checklist.itens.every(i => i.concluido);
+                if (todosConcluidos && !checklist.celebrado) {
+                    checklist.celebrado = true;
+                    if (checklist.modo === 'reiniciar') checklist.dataReinicio = new Date().toLocaleDateString('pt-BR');
+                    return true;
+                }
+                if (!todosConcluidos && checklist.celebrado && checklist.modo !== 'reiniciar') checklist.celebrado = false;
+                return false;
+            }
+
+            function processarExclusaoAutomatica(pasta, checklist) {
+                if (checklist.modo === 'excluir' && checklist.celebrado && checklist.itens.every(i => i.concluido)) {
+                    setTimeout(() => {
+                        const p = getPastaById(pasta.id);
+                        if (p) {
+                            p.itens = p.itens.filter(i => i.id !== checklist.id);
+                            saveState();
+                            if (state.currentView === 'editorChecklist' && state.currentItemId === checklist.id) {
+                                state.currentView = 'pasta';
+                                state.currentItemId = null;
+                            }
+                            render();
+                        }
+                    }, 2500);
+                }
+            }
+
+            // ============================================================
+            // MODAIS DE SENHA
+            // ============================================================
+
+            function solicitarSenhaModal(pasta, callbackSucesso) {
+                const overlay = document.createElement('div');
+                overlay.className = 'modal-overlay open';
+
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.innerHTML = `
+                    <h3>🔒 Pasta Trancada</h3>
+                    <p style="color:var(--text2);margin-bottom:14px;text-align:center;">
+                        Digite a senha para acessar <strong>${escapeHtml(pasta.nome)}</strong>
+                    </p>
+                    <input type="password" class="input-senha" id="senhaInput" placeholder="Senha" autocomplete="off">
+                    <div class="senha-error" id="senhaError">Senha incorreta.</div>
+                    <div class="btn btn-lock" id="btnConfirmarSenha">🔓 Acessar</div>
+                    <div class="btn" id="btnCancelarSenha" style="background:transparent;border:2px solid var(--border);color:var(--text);margin-top:8px;">Cancelar</div>
+                `;
+
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+
+                const senhaInput = document.getElementById('senhaInput');
+                const senhaError = document.getElementById('senhaError');
+
+                document.getElementById('btnConfirmarSenha').addEventListener('click', () => {
+                    if (verificarSenha(pasta.senha, senhaInput.value)) {
+                        autenticarPasta(pasta.id);
+                        document.body.removeChild(overlay);
+                        callbackSucesso();
+                    } else {
+                        senhaError.style.display = 'block';
+                        senhaInput.value = '';
+                        senhaInput.focus();
+                    }
+                });
+
+                document.getElementById('btnCancelarSenha').addEventListener('click', () => {
+                    document.body.removeChild(overlay);
+                });
+
+                overlay.addEventListener('click', e => {
+                    if (e.target === overlay) document.body.removeChild(overlay);
+                });
+
+                setTimeout(() => senhaInput.focus(), 200);
+            }
+
+            function solicitarSenhaExclusaoModal(pasta, callbackSucesso) {
+                const overlay = document.createElement('div');
+                overlay.className = 'modal-overlay open';
+
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.innerHTML = `
+                    <h3>🗑️ Confirmar Exclusão</h3>
+                    <p style="color:var(--text2);margin-bottom:14px;text-align:center;">
+                        Digite a senha para excluir permanentemente <strong>${escapeHtml(pasta.nome)}</strong>
+                    </p>
+                    <input type="password" class="input-senha" id="senhaExclusaoInput" placeholder="Senha" autocomplete="off">
+                    <div class="senha-error" id="senhaExclusaoError">Senha incorreta.</div>
+                    <div class="btn btn-lock" id="btnConfirmarExclusao">🗑️ Excluir Permanentemente</div>
+                    <div class="btn" id="btnCancelarExclusao" style="background:transparent;border:2px solid var(--border);color:var(--text);margin-top:8px;">Cancelar</div>
+                `;
+
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+
+                const senhaInput = document.getElementById('senhaExclusaoInput');
+                const senhaError = document.getElementById('senhaExclusaoError');
+
+                document.getElementById('btnConfirmarExclusao').addEventListener('click', () => {
+                    if (verificarSenha(pasta.senha, senhaInput.value)) {
+                        document.body.removeChild(overlay);
+                        callbackSucesso();
+                    } else {
+                        senhaError.style.display = 'block';
+                        senhaInput.value = '';
+                        senhaInput.focus();
+                    }
+                });
+
+                document.getElementById('btnCancelarExclusao').addEventListener('click', () => {
+                    document.body.removeChild(overlay);
+                });
+
+                overlay.addEventListener('click', e => {
+                    if (e.target === overlay) document.body.removeChild(overlay);
+                });
+
+                setTimeout(() => senhaInput.focus(), 200);
+            }
+
+            // ============================================================
+            // RENDERIZAÇÃO PRINCIPAL
+            // ============================================================
+
+            const app = document.getElementById('app');
+
+            function render() {
+                switch (state.currentView) {
+                    case 'home':
+                        renderHome();
+                        break;
+                    case 'pasta':
+                        renderPastaView();
+                        break;
+                    case 'editorNota':
+                        renderEditorNota();
+                        break;
+                    case 'editorChecklist':
+                        renderEditorChecklist();
+                        break;
+                    case 'config':
+                        renderConfig();
+                        break;
+                    case 'arquivadas':
+                        renderArquivadasView();
+                        break;
+                }
+            }
+
+            function clearApp() {
+                app.innerHTML = '';
+            }
+
+            /** Gera o SVG da pasta */
+            function makeFolderSVG(cor) {
+                const tabColor = lightenColor(cor, 12);
+                return `
+                <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" class="pasta-folder-svg">
+                    <defs>
+                        <filter id="folderShadow" x="-10%" y="-5%" width="130%" height="120%">
+                            <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="rgba(0,0,0,0.18)"/>
+                        </filter>
+                    </defs>
+                    <path d="M15 35 L15 140 Q15 150 25 150 L175 150 Q185 150 185 140 L185 55 Q185 45 175 45 L95 45 L75 25 Q68 15 55 15 L25 15 Q15 15 15 25 Z"
+                          fill="${cor}" stroke="rgba(0,0,0,0.04)" stroke-width="2" filter="url(#folderShadow)"/>
+                    <path d="M15 35 L15 50 Q15 55 20 55 L80 55 L95 40 Q100 33 108 33 L185 33 L185 45 Q185 50 178 48 L22 48 Q15 47 15 40 Z"
+                          fill="${tabColor}" stroke="rgba(0,0,0,0.03)" stroke-width="2"/>
+                </svg>`;
+            }
+
+            // ============================================================
+            // TELA INICIAL
+            // ============================================================
+
+            function renderHome() {
+                clearApp();
+
+                // Cabeçalho
+                const header = document.createElement('div');
+                header.className = 'header';
+                header.innerHTML = `
+                    <span class="logo-text" id="logoNoteBox" title="NoteBox">
+                        <span class="logo-note">Note</span>
+                        <span class="logo-box">Box</span>
+                    </span>
+                    <button class="btn-icon btn-config" id="btnConfig" title="Configurações">⚙️</button>
+                `;
+                app.appendChild(header);
+
+                // Long press no logo para acessar arquivadas
+                const logoEl = document.getElementById('logoNoteBox');
+                const durMs = state.tempoPressLonga === 0 ? 100 : state.tempoPressLonga * 1000;
+                addLongPress(logoEl, () => {
+                    state.currentView = 'arquivadas';
+                    render();
+                }, durMs);
+
+                // Conteúdo principal
+                const main = document.createElement('div');
+                main.className = 'main-content';
+
+                const ativas = state.pastas.filter(p => !p.arquivado);
+                const ordenadas = [...ativas.filter(p => p.fixado), ...ativas.filter(p => !p.fixado)];
+
+                if (ordenadas.length === 0) {
+                    main.innerHTML = '<div class="empty-state">✨ Nenhuma pasta ativa.<br>Toque no <strong>+</strong> para criar sua primeira pasta.</div>';
+                } else {
+                    const grid = document.createElement('div');
+                    grid.className = 'grid';
+
+                    ordenadas.forEach(pasta => {
+                        const ativos = pasta.itens.filter(i => !i.arquivado);
+                        const notas = ativos.filter(i => i.tipo === 'nota').length;
+                        const checklists = ativos.filter(i => i.tipo === 'checklist').length;
+
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'pasta-wrapper' + (pasta.fixado ? ' fixada' : '');
+
+                        wrapper.innerHTML = `
+                            ${pasta.fixado ? '<div class="fixada-badge">📌 Fixada</div>' : ''}
+                            <div class="pasta-folder-container">
+                                <div class="folder-shadow-el"></div>
+                                ${makeFolderSVG(pasta.cor)}
+                                <div class="folder-emoji-text">${pasta.emoji || '📁'}</div>
+                                ${pasta.trancada ? '<div class="folder-lock-badge">🔒</div>' : ''}
+                            </div>
+                            <div class="pasta-nome-label">${escapeHtml(pasta.nome)}</div>
+                            <div class="pasta-info-label">📝 ${notas} · ☑ ${checklists}</div>
+                        `;
+
+                        wrapper.addEventListener('click', () => {
+                            if (pasta.trancada && !isPastaAutenticada(pasta.id)) {
+                                solicitarSenhaModal(pasta, () => {
+                                    state.currentPastaId = pasta.id;
+                                    state.currentView = 'pasta';
+                                    state.searchTerm = '';
+                                    state.showArquivadas = false;
+                                    render();
+                                });
+                            } else {
+                                state.currentPastaId = pasta.id;
+                                state.currentView = 'pasta';
+                                state.searchTerm = '';
+                                state.showArquivadas = false;
+                                render();
+                            }
+                        });
+
+                        addLongPress(wrapper, () => showPastaContextMenu(pasta, wrapper));
+                        grid.appendChild(wrapper);
+                    });
+
+                    main.appendChild(grid);
+                }
+
+                app.appendChild(main);
+                renderFab('home');
+
+                document.getElementById('btnConfig').addEventListener('click', () => {
+                    state.currentView = 'config';
+                    render();
+                });
+            }
+
+            // ============================================================
+            // TELA DE ARQUIVADAS
+            // ============================================================
+
+            function renderArquivadasView() {
+                clearApp();
+
+                const header = document.createElement('div');
+                header.className = 'header';
+                header.innerHTML = `
+                    <button class="btn-voltar-premium" id="btnVoltarArq">Voltar</button>
+                    <span class="pasta-titulo-header">📦 Pastas Arquivadas</span>
+                `;
+                app.appendChild(header);
+
+                const main = document.createElement('div');
+                main.className = 'main-content';
+
+                const arquivadas = state.pastas.filter(p => p.arquivado);
+
+                if (arquivadas.length === 0) {
+                    main.innerHTML = '<div class="empty-state">📭 Nenhuma pasta arquivada.<br>As pastas arquivadas aparecerão aqui.</div>';
+                } else {
+                    const grid = document.createElement('div');
+                    grid.className = 'grid';
+
+                    arquivadas.forEach(pasta => {
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'pasta-wrapper';
+                        wrapper.innerHTML = `
+                            <div class="pasta-folder-container">
+                                <div class="folder-shadow-el"></div>
+                                ${makeFolderSVG(pasta.cor)}
+                                <div class="folder-emoji-text">${pasta.emoji || '📁'}</div>
+                                ${pasta.trancada ? '<div class="folder-lock-badge">🔒</div>' : ''}
+                            </div>
+                            <div class="pasta-nome-label">${escapeHtml(pasta.nome)}</div>
+                            <div class="pasta-info-label">
+                                📝 ${pasta.itens.filter(i => i.tipo === 'nota').length} · ☑ ${pasta.itens.filter(i => i.tipo === 'checklist').length}
+                            </div>
+                        `;
+
+                        wrapper.addEventListener('click', () => {
+                            if (pasta.trancada && !isPastaAutenticada(pasta.id)) {
+                                solicitarSenhaModal(pasta, () => {
+                                    state.currentPastaId = pasta.id;
+                                    state.currentView = 'pasta';
+                                    state.searchTerm = '';
+                                    state.showArquivadas = false;
+                                    render();
+                                });
+                            }
+                        });
+
+                        addLongPress(wrapper, () => showArquivadaContextMenu(pasta, wrapper));
+                        grid.appendChild(wrapper);
+                    });
+
+                    main.appendChild(grid);
+                }
+
+                app.appendChild(main);
+
+                document.getElementById('btnVoltarArq').addEventListener('click', () => {
+                    state.currentView = 'home';
+                    render();
+                });
+            }
+
+            // ============================================================
+            // MENUS DE CONTEXTO
+            // ============================================================
+
+            function showArquivadaContextMenu(pasta, anchorEl) {
+                const menu = document.createElement('div');
+                menu.className = 'context-menu';
+
+                const rect = anchorEl.getBoundingClientRect();
+                menu.style.top = Math.min(rect.bottom + 6, window.innerHeight - 200) + 'px';
+                menu.style.left = Math.min(rect.left, window.innerWidth - 250) + 'px';
+
+                const options = [
+                    {
+                        icon: '↩',
+                        texto: 'Desarquivar',
+                        action: () => {
+                            pasta.arquivado = false;
+                            saveState();
+                            render();
+                            closeMenu();
+                        },
+                    },
+                    {
+                        icon: '🗑️',
+                        texto: 'Excluir Permanentemente',
+                        action: () => {
+                            if (pasta.trancada) {
+                                solicitarSenhaExclusaoModal(pasta, () => {
+                                    state.pastas = state.pastas.filter(p => p.id !== pasta.id);
+                                    removerAutenticacaoPasta(pasta.id);
+                                    saveState();
+                                    render();
+                                });
+                            } else if (confirm('Excluir permanentemente esta pasta?')) {
+                                state.pastas = state.pastas.filter(p => p.id !== pasta.id);
+                                saveState();
+                                render();
+                            }
+                            closeMenu();
+                        },
+                    },
+                ];
+
+                options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.innerHTML = `<span class="menu-icon">${opt.icon}</span>${opt.texto}`;
+                    btn.addEventListener('click', opt.action);
+                    menu.appendChild(btn);
+                });
+
+                document.body.appendChild(menu);
+
+                function closeMenu() {
+                    if (document.body.contains(menu)) document.body.removeChild(menu);
+                    document.removeEventListener('click', closeOut);
+                }
+
+                function closeOut(e) {
+                    if (!menu.contains(e.target)) closeMenu();
+                }
+                setTimeout(() => document.addEventListener('click', closeOut), 100);
+            }
+
+            function showPastaContextMenu(pasta, anchorEl) {
+                const menu = document.createElement('div');
+                menu.className = 'context-menu';
+
+                const rect = anchorEl.getBoundingClientRect();
+                menu.style.top = Math.min(rect.bottom + 6, window.innerHeight - 310) + 'px';
+                menu.style.left = Math.min(rect.left, window.innerWidth - 250) + 'px';
+
+                const options = [
+                    {
+                        icon: '📌',
+                        texto: pasta.fixado ? 'Desafixar' : 'Fixar Pasta',
+                        action: () => {
+                            pasta.fixado = !pasta.fixado;
+                            saveState();
+                            render();
+                            closeMenu();
+                        },
+                    },
+                    {
+                        icon: '🎨',
+                        texto: 'Alterar Cor',
+                        action: () => {
+                            openColorPickerModal(pasta.cor, (c) => {
+                                pasta.cor = c;
+                                saveState();
+                                render();
+                            });
+                            closeMenu();
+                        },
+                    },
+                    {
+                        icon: '✏️',
+                        texto: 'Editar Pasta',
+                        action: () => {
+                            openEditPastaModal(pasta);
+                            closeMenu();
+                        },
+                    },
+                    {
+                        icon: '📦',
+                        texto: 'Arquivar',
+                        action: () => {
+                            if (confirm('Arquivar esta pasta?')) {
+                                pasta.arquivado = true;
+                                removerAutenticacaoPasta(pasta.id);
+                                saveState();
+                                render();
+                            }
+                            closeMenu();
+                        },
+                    },
+                    {
+                        icon: '🗑️',
+                        texto: 'Excluir',
+                        action: () => {
+                            if (pasta.trancada) {
+                                solicitarSenhaExclusaoModal(pasta, () => {
+                                    state.pastas = state.pastas.filter(p => p.id !== pasta.id);
+                                    removerAutenticacaoPasta(pasta.id);
+                                    saveState();
+                                    render();
+                                });
+                            } else if (confirm('Excluir permanentemente?')) {
+                                state.pastas = state.pastas.filter(p => p.id !== pasta.id);
+                                saveState();
+                                render();
+                            }
+                            closeMenu();
+                        },
+                    },
+                ];
+
+                options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.innerHTML = `<span class="menu-icon">${opt.icon}</span>${opt.texto}`;
+                    btn.addEventListener('click', opt.action);
+                    menu.appendChild(btn);
+                });
+
+                document.body.appendChild(menu);
+
+                function closeMenu() {
+                    if (document.body.contains(menu)) document.body.removeChild(menu);
+                    document.removeEventListener('click', closeOut);
+                }
+
+                function closeOut(e) {
+                    if (!menu.contains(e.target)) closeMenu();
+                }
+                setTimeout(() => document.addEventListener('click', closeOut), 100);
+            }
+
+            // ============================================================
+            // MODAIS DE CRIAÇÃO/EDIÇÃO
+            // ============================================================
+
+            function openEmojiPickerModal(currentEmoji, callback) {
+                const overlay = document.createElement('div');
+                overlay.className = 'modal-overlay open';
+
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.innerHTML = `
+                    <h3>😀 Escolha um Emoji</h3>
+                    <div class="emoji-preview-large" id="emojiPreviewLarge">${currentEmoji || '📁'}</div>
+                    <div class="emoji-gallery" id="emojiGallery">
+                        ${EMOJI_CATEGORIES.map(cat => `
+                            <div>
+                                <div class="emoji-category-label">${cat.label}</div>
+                                <div class="emoji-row">
+                                    ${cat.emojis.map(e => `<div class="emoji-option${e === currentEmoji ? ' selected' : ''}" data-emoji="${e}">${e}</div>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="btn" id="applyEmoji">✅ Aplicar Emoji</div>
+                `;
+
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+
+                let selected = currentEmoji || '📁';
+                const preview = document.getElementById('emojiPreviewLarge');
+
+                modal.querySelector('#emojiGallery').addEventListener('click', (e) => {
+                    const opt = e.target.closest('.emoji-option');
+                    if (!opt) return;
+                    modal.querySelectorAll('.emoji-option').forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    selected = opt.dataset.emoji;
+                    preview.textContent = selected;
+                });
+
+                overlay.addEventListener('click', e => {
+                    if (e.target === overlay) document.body.removeChild(overlay);
+                });
+
+                document.getElementById('applyEmoji').addEventListener('click', () => {
+                    callback(selected);
+                    document.body.removeChild(overlay);
+                });
+            }
+
+            function openEditPastaModal(pasta) {
+                const overlay = document.createElement('div');
+                overlay.className = 'modal-overlay open';
+
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.innerHTML = `
+                    <h3>✏️ Editar Pasta</h3>
+                    <div class="emoji-preview-large" id="editEmojiPreview" style="cursor:pointer;">${pasta.emoji || '📁'}</div>
+                    <small style="text-align:center;display:block;color:var(--text2);margin-bottom:12px;">Toque no emoji para escolher</small>
+                    <input class="input-premium" id="editPastaNome" value="${escapeHtml(pasta.nome)}" placeholder="Nome da pasta">
+                    ${pasta.trancada ? '<p style="color:var(--lock-color);font-weight:600;font-size:0.8rem;text-align:center;">🔒 A senha desta pasta não pode ser alterada.</p>' : ''}
+                    <div class="btn" id="saveEditPasta">💾 Salvar</div>
+                `;
+
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+
+                let selectedEmoji = pasta.emoji || '📁';
+
+                document.getElementById('editEmojiPreview').addEventListener('click', () => {
+                    openEmojiPickerModal(selectedEmoji, (novoEmoji) => {
+                        selectedEmoji = novoEmoji;
+                        document.getElementById('editEmojiPreview').textContent = selectedEmoji;
+                    });
+                });
+
+                overlay.addEventListener('click', e => {
+                    if (e.target === overlay) document.body.removeChild(overlay);
+                });
+
+                document.getElementById('saveEditPasta').addEventListener('click', () => {
+                    const nome = document.getElementById('editPastaNome').value.trim();
+                    if (nome) pasta.nome = nome;
+                    pasta.emoji = selectedEmoji;
+                    saveState();
+                    render();
+                    document.body.removeChild(overlay);
+                });
+            }
+
+            function openColorPickerModal(currentColor, callback) {
+                const overlay = document.createElement('div');
+                overlay.className = 'modal-overlay open';
+
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+
+                const themeColors = getThemeColors(state.theme);
+                const allRows = [
+                    { label: 'Cores do Tema', colors: themeColors.slice(0, 8) },
+                    { label: 'Cores Vivas', colors: COLOR_PALETTE_VIVAS },
+                    { label: 'Tons Suaves', colors: COLOR_PALETTE_SUAVES },
+                ];
+
+                let colorGridHTML = '';
+                allRows.forEach(row => {
+                    colorGridHTML += `<div class="color-row-label">${row.label}</div>`;
+                    row.colors.forEach(c => {
+                        colorGridHTML +=
+                            `<div class="color-option${c === currentColor ? ' selected' : ''}" style="background:${c}" data-cor="${c}"></div>`;
+                    });
+                });
+
+                modal.innerHTML = `
+                    <h3>🎨 Escolha uma Cor</h3>
+                    <div class="color-grid" id="colorGrid">${colorGridHTML}</div>
+                    <button class="color-custom-btn" id="btnCustomColor">➕ Cor Personalizada</button>
+                    <div class="color-hex-row" id="customHexRow" style="display:none;">
+                        <input type="color" id="cp" value="${currentColor}">
+                        <input type="text" id="ch" value="${currentColor}" placeholder="#HEX">
+                    </div>
+                    <div class="btn" id="applyColor">✅ Aplicar</div>
+                `;
+
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+
+                let sel = currentColor;
+                const grid = document.getElementById('colorGrid');
+                const hexRow = document.getElementById('customHexRow');
+                const cp = document.getElementById('cp');
+                const ch = document.getElementById('ch');
+
+                grid.addEventListener('click', e => {
+                    const o = e.target.closest('.color-option');
+                    if (!o) return;
+                    grid.querySelectorAll('.color-option').forEach(d => d.classList.remove('selected'));
+                    o.classList.add('selected');
+                    sel = o.dataset.cor;
+                    cp.value = sel;
+                    ch.value = sel;
+                });
+
+                document.getElementById('btnCustomColor').addEventListener('click', () => {
+                    hexRow.style.display = 'flex';
+                    cp.value = sel;
+                    ch.value = sel;
+                });
+
+                cp.addEventListener('input', () => {
+                    ch.value = cp.value;
+                    sel = cp.value;
+                    grid.querySelectorAll('.color-option').forEach(d => d.classList.remove('selected'));
+                });
+
+                ch.addEventListener('input', () => {
+                    if (/^#[0-9A-Fa-f]{6}$/.test(ch.value)) {
+                        cp.value = ch.value;
+                        sel = ch.value;
+                        grid.querySelectorAll('.color-option').forEach(d => d.classList.remove('selected'));
+                    }
+                });
+
+                overlay.addEventListener('click', e => {
+                    if (e.target === overlay) document.body.removeChild(overlay);
+                });
+
+                document.getElementById('applyColor').addEventListener('click', () => {
+                    callback(sel);
+                    document.body.removeChild(overlay);
+                });
+            }
+
+            function openNovaPastaModal() {
+                const overlay = document.createElement('div');
+                overlay.className = 'modal-overlay open';
+
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+
+                const defaultColor = '#e3f2fd';
+                const themeColors = getThemeColors(state.theme);
+                const allRows = [
+                    { label: 'Cores do Tema', colors: themeColors.slice(0, 8) },
+                    { label: 'Cores Vivas', colors: COLOR_PALETTE_VIVAS },
+                    { label: 'Tons Suaves', colors: COLOR_PALETTE_SUAVES },
+                ];
+
+                let colorGridHTML = '';
+                allRows.forEach(row => {
+                    colorGridHTML += `<div class="color-row-label">${row.label}</div>`;
+                    row.colors.forEach(c => {
+                        colorGridHTML +=
+                            `<div class="color-option${c === defaultColor ? ' selected' : ''}" style="background:${c}" data-cor="${c}"></div>`;
+                    });
+                });
+
+                modal.innerHTML = `
+                    <h3>📁 Nova Pasta</h3>
+                    <div class="emoji-preview-large" id="novaEmojiPreview" style="cursor:pointer;">📁</div>
+                    <small style="text-align:center;display:block;color:var(--text2);margin-bottom:12px;">Toque no emoji para escolher</small>
+                    <input class="input-premium" id="novaPastaNome" placeholder="Nome da Pasta">
+                    <label style="font-weight:700;margin-bottom:4px;display:block;color:var(--text);">🎨 Cor da Pasta</label>
+                    <div class="color-grid" id="novaCorGrid">${colorGridHTML}</div>
+                    <button class="color-custom-btn" id="novaBtnCustom">➕ Cor Personalizada</button>
+                    <div class="color-hex-row" id="novaHexRow" style="display:none;">
+                        <input type="color" id="ncp" value="${defaultColor}">
+                        <input type="text" id="nch" value="${defaultColor}" placeholder="#HEX">
+                    </div>
+                    <div class="btn" id="criarPastaBtn">✨ Criar Pasta</div>
+                `;
+
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+
+                let selCor = defaultColor;
+                let selEmoji = '📁';
+
+                const grid = document.getElementById('novaCorGrid');
+                const hexRow = document.getElementById('novaHexRow');
+                const ncp = document.getElementById('ncp');
+                const nch = document.getElementById('nch');
+
+                document.getElementById('novaEmojiPreview').addEventListener('click', () => {
+                    openEmojiPickerModal(selEmoji, (novoEmoji) => {
+                        selEmoji = novoEmoji;
+                        document.getElementById('novaEmojiPreview').textContent = selEmoji;
+                    });
+                });
+
+                grid.addEventListener('click', e => {
+                    const o = e.target.closest('.color-option');
+                    if (!o) return;
+                    grid.querySelectorAll('.color-option').forEach(d => d.classList.remove('selected'));
+                    o.classList.add('selected');
+                    selCor = o.dataset.cor;
+                    ncp.value = selCor;
+                    nch.value = selCor;
+                });
+
+                document.getElementById('novaBtnCustom').addEventListener('click', () => {
+                    hexRow.style.display = 'flex';
+                    ncp.value = selCor;
+                    nch.value = selCor;
+                });
+
+                ncp.addEventListener('input', () => {
+                    nch.value = ncp.value;
+                    selCor = ncp.value;
+                    grid.querySelectorAll('.color-option').forEach(d => d.classList.remove('selected'));
+                });
+
+                nch.addEventListener('input', () => {
+                    if (/^#[0-9A-Fa-f]{6}$/.test(nch.value)) {
+                        ncp.value = nch.value;
+                        selCor = nch.value;
+                        grid.querySelectorAll('.color-option').forEach(d => d.classList.remove('selected'));
+                    }
+                });
+
+                overlay.addEventListener('click', e => {
+                    if (e.target === overlay) document.body.removeChild(overlay);
+                });
+
+                document.getElementById('criarPastaBtn').addEventListener('click', () => {
+                    const nome = document.getElementById('novaPastaNome').value.trim();
+                    if (!nome) return;
+
+                    state.pastas.push({
+                        id: generateId(),
+                        nome,
+                        cor: selCor,
+                        emoji: selEmoji,
+                        itens: [],
+                        fixado: false,
+                        arquivado: false,
+                        trancada: false,
+                        criadoEm: nowISO(),
+                    });
+
+                    saveState();
+                    render();
+                    document.body.removeChild(overlay);
+                });
+            }
+
+            function openNovaPastaTrancadaModal() {
+                const overlay = document.createElement('div');
+                overlay.className = 'modal-overlay open';
+
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+
+                const defaultColor = '#e3f2fd';
+                const themeColors = getThemeColors(state.theme);
+                const allRows = [
+                    { label: 'Cores do Tema', colors: themeColors.slice(0, 8) },
+                    { label: 'Cores Vivas', colors: COLOR_PALETTE_VIVAS },
+                    { label: 'Tons Suaves', colors: COLOR_PALETTE_SUAVES },
+                ];
+
+                let colorGridHTML = '';
+                allRows.forEach(row => {
+                    colorGridHTML += `<div class="color-row-label">${row.label}</div>`;
+                    row.colors.forEach(c => {
+                        colorGridHTML +=
+                            `<div class="color-option${c === defaultColor ? ' selected' : ''}" style="background:${c}" data-cor="${c}"></div>`;
+                    });
+                });
+
+                modal.innerHTML = `
+                    <h3>🔒 Nova Pasta Trancada</h3>
+                    <div class="emoji-preview-large" id="novaEmojiPreviewT" style="cursor:pointer;">🔒</div>
+                    <small style="text-align:center;display:block;color:var(--text2);margin-bottom:12px;">Toque no emoji para escolher</small>
+                    <input class="input-premium" id="novaPastaNomeT" placeholder="Nome da Pasta">
+                    <label style="font-weight:700;margin-bottom:4px;display:block;color:var(--lock-color);">🔑 Senha (obrigatória)</label>
+                    <input type="password" class="input-senha" id="novaPastaSenha" placeholder="Defina uma senha" autocomplete="new-password">
+                    <p style="color:var(--lock-color);font-weight:600;font-size:0.75rem;text-align:center;">⚠️ A senha não poderá ser alterada após a criação.</p>
+                    <label style="font-weight:700;margin-bottom:4px;display:block;color:var(--text);">🎨 Cor da Pasta</label>
+                    <div class="color-grid" id="novaCorGridT">${colorGridHTML}</div>
+                    <button class="color-custom-btn" id="novaBtnCustomT">➕ Cor Personalizada</button>
+                    <div class="color-hex-row" id="novaHexRowT" style="display:none;">
+                        <input type="color" id="ncpT" value="${defaultColor}">
+                        <input type="text" id="nchT" value="${defaultColor}" placeholder="#HEX">
+                    </div>
+                    <div class="btn btn-lock" id="criarPastaTrancadaBtn">🔒 Criar Pasta Trancada</div>
+                `;
+
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+
+                let selCor = defaultColor;
+                let selEmoji = '🔒';
+
+                const grid = document.getElementById('novaCorGridT');
+                const hexRow = document.getElementById('novaHexRowT');
+                const ncp = document.getElementById('ncpT');
+                const nch = document.getElementById('nchT');
+
+                document.getElementById('novaEmojiPreviewT').addEventListener('click', () => {
+                    openEmojiPickerModal(selEmoji, (novoEmoji) => {
+                        selEmoji = novoEmoji;
+                        document.getElementById('novaEmojiPreviewT').textContent = selEmoji;
+                    });
+                });
+
+                grid.addEventListener('click', e => {
+                    const o = e.target.closest('.color-option');
+                    if (!o) return;
+                    grid.querySelectorAll('.color-option').forEach(d => d.classList.remove('selected'));
+                    o.classList.add('selected');
+                    selCor = o.dataset.cor;
+                    ncp.value = selCor;
+                    nch.value = selCor;
+                });
+
+                document.getElementById('novaBtnCustomT').addEventListener('click', () => {
+                    hexRow.style.display = 'flex';
+                    ncp.value = selCor;
+                    nch.value = selCor;
+                });
+
+                ncp.addEventListener('input', () => {
+                    nch.value = ncp.value;
+                    selCor = ncp.value;
+                    grid.querySelectorAll('.color-option').forEach(d => d.classList.remove('selected'));
+                });
+
+                nch.addEventListener('input', () => {
+                    if (/^#[0-9A-Fa-f]{6}$/.test(nch.value)) {
+                        ncp.value = nch.value;
+                        selCor = nch.value;
+                        grid.querySelectorAll('.color-option').forEach(d => d.classList.remove('selected'));
+                    }
+                });
+
+                overlay.addEventListener('click', e => {
+                    if (e.target === overlay) document.body.removeChild(overlay);
+                });
+
+                document.getElementById('criarPastaTrancadaBtn').addEventListener('click', () => {
+                    const nome = document.getElementById('novaPastaNomeT').value.trim();
+                    if (!nome) return;
+
+                    const senha = document.getElementById('novaPastaSenha').value;
+                    if (!senha || senha.length < 1) {
+                        alert('Defina uma senha para a pasta trancada.');
+                        return;
+                    }
+
+                    state.pastas.push({
+                        id: generateId(),
+                        nome,
+                        cor: selCor,
+                        emoji: selEmoji,
+                        itens: [],
+                        fixado: false,
+                        arquivado: false,
+                        trancada: true,
+                        senha: hashSenha(senha),
+                        criadoEm: nowISO(),
+                    });
+
+                    saveState();
+                    render();
+                    document.body.removeChild(overlay);
+                });
+            }
+
+            // ============================================================
+            // TELA INTERNA DA PASTA
+            // ============================================================
+
+            function renderPastaView() {
+                clearApp();
+
+                const pasta = getPastaById(state.currentPastaId);
+                if (!pasta) {
+                    state.currentView = 'home';
+                    render();
+                    return;
+                }
+
+                if (pasta.trancada && !isPastaAutenticada(pasta.id)) {
+                    state.currentView = 'home';
+                    render();
+                    return;
+                }
+
+                // Cabeçalho
+                const header = document.createElement('div');
+                header.className = 'header';
+                header.innerHTML = `
+                    <button class="btn-voltar-premium" id="btnVoltar">Voltar</button>
+                    <span class="pasta-titulo-header">${pasta.emoji || '📁'} ${escapeHtml(pasta.nome)}</span>
+                    <div class="search-box">
+                        <input type="text" id="searchPasta" placeholder="Pesquisar..." value="${escapeHtml(state.searchTerm)}">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn-icon" id="btnMenuPasta">⋮</button>
+                `;
+                app.appendChild(header);
+
+                // Conteúdo
+                const main = document.createElement('div');
+                main.className = 'main-content';
+
+                let itens = pasta.itens.filter(i => state.showArquivadas ? true : !i.arquivado);
+                if (state.searchTerm) {
+                    itens = itens.filter(i => i.titulo.toLowerCase().includes(state.searchTerm.toLowerCase()));
+                }
+
+                itens.sort((a, b) => {
+                    if (a.fixado && !b.fixado) return -1;
+                    if (!a.fixado && b.fixado) return 1;
+                    return new Date(b.modificadoEm || b.criadoEm) - new Date(a.modificadoEm || a.criadoEm);
+                });
+
+                if (itens.length === 0) {
+                    main.innerHTML = '<div class="empty-state">📭 Nenhuma nota ou checklist.<br>Toque no <strong>+</strong> para criar.</div>';
+                } else {
+                    const notesGrid = document.createElement('div');
+                    notesGrid.className = 'notes-grid-inner';
+
+                    itens.forEach(item => {
+                        if (item.tipo === 'checklist') verificarReinicioChecklist(item);
+
+                        const card = document.createElement('div');
+                        card.className = 'card' + (item.fixado ? ' pinned' : '');
+                        card.style.background = item.cor || '#ffffff';
+
+                        const fontColor = item.corFonte || '#000000';
+
+                        if (item.tipo === 'nota') {
+                            card.innerHTML = `
+                                <div class="card-title" style="color:${fontColor}">
+                                    ${item.fixado ? '📌 ' : ''}${escapeHtml(item.titulo || 'Sem título')}
+                                </div>
+                                <div class="card-preview" style="color:${fontColor}">
+                                    ${escapeHtml(item.conteudo || '')}
+                                </div>
+                                <div class="card-meta">
+                                    <span>${new Date(item.criadoEm).toLocaleDateString('pt-BR')}</span>
+                                    <span>📝 Nota</span>
+                                </div>
+                            `;
+                        } else {
+                            const total = item.itens.length;
+                            const concluidos = item.itens.filter(i => i.concluido).length;
+                            const progresso = total > 0 ? Math.round((concluidos / total) * 100) : 0;
+
+                            card.innerHTML = `
+                                <div class="card-title" style="color:${fontColor}">
+                                    ${item.fixado ? '📌 ' : ''}☑ ${escapeHtml(item.titulo || 'Checklist')}
+                                </div>
+                                <div class="card-preview" style="color:${fontColor}">
+                                    ${concluidos}/${total} itens${item.modo === 'reiniciar' ? ' 🔄' : item.modo === 'excluir' ? ' 🗑' : ''}
+                                </div>
+                                <div style="height:5px;background:var(--border);border-radius:5px;margin:8px 0;overflow:hidden;">
+                                    <div style="width:${progresso}%;height:100%;background:var(--primary);border-radius:5px;"></div>
+                                </div>
+                                <div class="card-meta"><span>${progresso}%</span></div>
+                            `;
+                        }
+
+                        card.addEventListener('click', () => {
+                            state.currentItemId = item.id;
+                            state.currentView = item.tipo === 'nota' ? 'editorNota' : 'editorChecklist';
+                            render();
+                        });
+
+                        addLongPress(card, () => showItemContextMenu(pasta, item, card));
+                        notesGrid.appendChild(card);
+                    });
+
+                    main.appendChild(notesGrid);
+                }
+
+                app.appendChild(main);
+                renderFab('pasta');
+
+                document.getElementById('btnVoltar').addEventListener('click', () => {
+                    state.currentView = 'home';
+                    state.currentPastaId = null;
+                    state.searchTerm = '';
+                    render();
+                });
+
+                document.getElementById('searchPasta').addEventListener('input', function(e) {
+                    state.searchTerm = e.target.value;
+                    renderPastaView();
+                });
+
+                document.getElementById('btnMenuPasta').addEventListener('click', () => showPastaViewMenu(pasta));
+            }
+
+            function showItemContextMenu(pasta, item, anchorEl) {
+                const menu = document.createElement('div');
+                menu.className = 'context-menu';
+
+                const rect = anchorEl.getBoundingClientRect();
+                menu.style.top = Math.min(rect.bottom + 6, window.innerHeight - 320) + 'px';
+                menu.style.left = Math.min(rect.left, window.innerWidth - 250) + 'px';
+
+                const opts = [
+                    {
+                        icon: '📌',
+                        texto: item.fixado ? 'Desafixar' : 'Fixar',
+                        action: () => {
+                            item.fixado = !item.fixado;
+                            saveState();
+                            render();
+                            closeMenu();
+                        },
+                    },
+                    {
+                        icon: '🎨',
+                        texto: 'Alterar Cor',
+                        action: () => {
+                            openColorPickerModal(item.cor, c => {
+                                item.cor = c;
+                                saveState();
+                                render();
+                            });
+                            closeMenu();
+                        },
+                    },
+                    {
+                        icon: '📦',
+                        texto: 'Arquivar',
+                        action: () => {
+                            item.arquivado = true;
+                            saveState();
+                            render();
+                            closeMenu();
+                        },
+                    },
+                    {
+                        icon: '🗑️',
+                        texto: 'Excluir',
+                        action: () => {
+                            if (confirm('Excluir este item?')) {
+                                pasta.itens = pasta.itens.filter(i => i.id !== item.id);
+                                saveState();
+                                render();
+                            }
+                            closeMenu();
+                        },
+                    },
+                ];
+
+                if (item.tipo === 'checklist') {
+                    opts.splice(3, 0, {
+                        icon: '⚙️',
+                        texto: 'Modo: ' + (item.modo === 'padrao' ? 'Padrão' : item.modo === 'reiniciar' ?
+                            'Reiniciar' : 'Excluir ao concluir'),
+                        action: () => {
+                            const modos = ['padrao', 'reiniciar', 'excluir'];
+                            const atual = modos.indexOf(item.modo);
+                            item.modo = modos[(atual + 1) % 3];
+                            item.dataReinicio = null;
+                            saveState();
+                            render();
+                            closeMenu();
+                        },
+                    });
+                }
+
+                opts.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.innerHTML = `<span class="menu-icon">${opt.icon}</span>${opt.texto}`;
+                    btn.addEventListener('click', opt.action);
+                    menu.appendChild(btn);
+                });
+
+                document.body.appendChild(menu);
+
+                function closeMenu() {
+                    if (document.body.contains(menu)) document.body.removeChild(menu);
+                    document.removeEventListener('click', closeOut);
+                }
+
+                function closeOut(e) {
+                    if (!menu.contains(e.target)) closeMenu();
+                }
+                setTimeout(() => document.addEventListener('click', closeOut), 100);
+            }
+
+            function showPastaViewMenu(pasta) {
+                const menu = document.createElement('div');
+                menu.className = 'context-menu';
+                menu.style.top = '60px';
+                menu.style.right = '16px';
+
+                const opts = [
+                    {
+                        icon: '👁️',
+                        texto: state.showArquivadas ? 'Ocultar Arquivadas' : 'Ver Arquivadas',
+                        action: () => {
+                            state.showArquivadas = !state.showArquivadas;
+                            render();
+                        },
+                    },
+                    {
+                        icon: '✏️',
+                        texto: 'Renomear Pasta',
+                        action: () => {
+                            openEditPastaModal(pasta);
+                            closeMenu();
+                        },
+                    },
+                    {
+                        icon: '🗑️',
+                        texto: 'Excluir Pasta',
+                        action: () => {
+                            if (pasta.trancada) {
+                                solicitarSenhaExclusaoModal(pasta, () => {
+                                    state.pastas = state.pastas.filter(p => p.id !== pasta.id);
+                                    removerAutenticacaoPasta(pasta.id);
+                                    state.currentView = 'home';
+                                    saveState();
+                                    render();
+                                });
+                            } else if (confirm('Excluir permanentemente?')) {
+                                state.pastas = state.pastas.filter(p => p.id !== pasta.id);
+                                state.currentView = 'home';
+                                saveState();
+                                render();
+                            }
+                            closeMenu();
+                        },
+                    },
+                ];
+
+                opts.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.innerHTML = `<span class="menu-icon">${opt.icon}</span>${opt.texto}`;
+                    btn.addEventListener('click', opt.action);
+                    menu.appendChild(btn);
+                });
+
+                document.body.appendChild(menu);
+
+                function closeMenu() {
+                    if (document.body.contains(menu)) document.body.removeChild(menu);
+                    document.removeEventListener('click', closeOut);
+                }
+
+                function closeOut(e) {
+                    if (!menu.contains(e.target)) closeMenu();
+                }
+                setTimeout(() => document.addEventListener('click', closeOut), 100);
+            }
+
+            // ============================================================
+            // EDITORES
+            // ============================================================
+
+            function renderEditorNota() {
+                clearApp();
+
+                const pasta = getPastaById(state.currentPastaId);
+                const item = pasta ? getItemById(state.currentPastaId, state.currentItemId) : null;
+                const isNew = !item;
+
+                const nota = item || {
+                    id: generateId(),
+                    tipo: 'nota',
+                    titulo: '',
+                    conteudo: '',
+                    cor: '#ffffff',
+                    corFonte: '#000000',
+                    fixado: false,
+                    arquivado: false,
+                    criadoEm: nowISO(),
+                    modificadoEm: nowISO(),
+                };
+
+                let added = !isNew;
+
+                const screen = document.createElement('div');
+                screen.className = 'editor-screen';
+                screen.innerHTML = `
+                    <div class="editor-header">
+                        <button class="btn-voltar-premium" id="ev">Voltar</button>
+                        <button class="color-picker-btn" id="pc" title="Cor da Nota">
+                            <div class="color-circle" style="background:${nota.cor}"></div>
+                        </button>
+                        <button class="color-picker-btn" id="pcf" title="Cor da Fonte">
+                            <div class="color-circle" style="background:${nota.corFonte}"></div>
+                        </button>
+                        <button class="btn-icon" id="fx" style="color:${nota.fixado ? 'var(--fixado-border)' : ''}" title="Fixar">📌</button>
+                        <button class="btn-icon" id="ar" title="Arquivar">📦</button>
+                        <button class="btn-icon" id="ex" title="Excluir">🗑️</button>
+                    </div>
+                    <div class="editor-body">
+                        <input type="text" class="title-input" id="nt" placeholder="Título da nota" value="${escapeHtml(nota.titulo)}">
+                        <textarea id="nc" placeholder="Escreva sua nota...">${escapeHtml(nota.conteudo)}</textarea>
+                    </div>
+                `;
+
+                app.appendChild(screen);
+
+                const tituloInput = screen.querySelector('#nt');
+                const conteudoTextarea = screen.querySelector('#nc');
+
+                let currentCor = nota.cor;
+                let currentCorFonte = nota.corFonte;
+
+                const circleCor = screen.querySelector('#pc .color-circle');
+                const circleFonte = screen.querySelector('#pcf .color-circle');
+
+                function update() {
+                    nota.titulo = tituloInput.value;
+                    nota.conteudo = conteudoTextarea.value;
+                    nota.cor = currentCor;
+                    nota.corFonte = currentCorFonte;
+                    nota.modificadoEm = nowISO();
+
+                    if (!added) {
+                        if (!pasta.itens.find(i => i.id === nota.id)) {
+                            pasta.itens.push(nota);
+                            state.currentItemId = nota.id;
+                        }
+                        added = true;
+                    }
+
+                    saveState();
+                }
+
+                const autoSave = debounce(update, 400);
+
+                tituloInput.addEventListener('input', autoSave);
+                conteudoTextarea.addEventListener('input', autoSave);
+                window.addEventListener('beforeunload', update);
+
+                // Botão Voltar
+                screen.querySelector('#ev').addEventListener('click', () => {
+                    update();
+                    state.currentView = 'pasta';
+                    state.currentItemId = null;
+                    render();
+                });
+
+                // Botão Cor da Nota
+                screen.querySelector('#pc').addEventListener('click', () => {
+                    openColorPickerModal(currentCor, novaCor => {
+                        currentCor = novaCor;
+                        circleCor.style.background = novaCor;
+                        autoSave();
+                    });
+                });
+
+                // Botão Cor da Fonte
+                screen.querySelector('#pcf').addEventListener('click', () => {
+                    openColorPickerModal(currentCorFonte, novaCor => {
+                        currentCorFonte = novaCor;
+                        circleFonte.style.background = novaCor;
+                        autoSave();
+                    });
+                });
+
+                // Botão Fixar
+                screen.querySelector('#fx').addEventListener('click', () => {
+                    nota.fixado = !nota.fixado;
+                    update();
+                    screen.querySelector('#fx').style.color = nota.fixado ? 'var(--fixado-border)' : '';
+                });
+
+                // Botão Arquivar
+                screen.querySelector('#ar').addEventListener('click', () => {
+                    nota.arquivado = !nota.arquivado;
+                    update();
+                    state.currentView = 'pasta';
+                    state.currentItemId = null;
+                    render();
+                });
+
+                // Botão Excluir
+                screen.querySelector('#ex').addEventListener('click', () => {
+                    if (confirm('Excluir?')) {
+                        if (!isNew) pasta.itens = pasta.itens.filter(i => i.id !== nota.id);
+                        saveState();
+                        state.currentView = 'pasta';
+                        state.currentItemId = null;
+                        render();
+                    }
+                });
+
+                if (isNew) setTimeout(() => tituloInput.focus(), 100);
+            }
+
+            function renderEditorChecklist() {
+                clearApp();
+
+                const pasta = getPastaById(state.currentPastaId);
+                const item = pasta ? getItemById(state.currentPastaId, state.currentItemId) : null;
+                const isNew = !item;
+
+                const checklist = item || {
+                    id: generateId(),
+                    tipo: 'checklist',
+                    titulo: '',
+                    itens: [],
+                    cor: '#ffffff',
+                    corFonte: '#000000',
+                    fixado: false,
+                    arquivado: false,
+                    celebrado: false,
+                    modo: 'padrao',
+                    dataReinicio: null,
+                    criadoEm: nowISO(),
+                    modificadoEm: nowISO(),
+                };
+
+                let added = !isNew;
+
+                const screen = document.createElement('div');
+                screen.className = 'editor-screen';
+                screen.innerHTML = `
+                    <div class="editor-header">
+                        <button class="btn-voltar-premium" id="ev">Voltar</button>
+                        <button class="color-picker-btn" id="pc" title="Cor da Checklist">
+                            <div class="color-circle" style="background:${checklist.cor}"></div>
+                        </button>
+                        <button class="color-picker-btn" id="pcf" title="Cor da Fonte">
+                            <div class="color-circle" style="background:${checklist.corFonte}"></div>
+                        </button>
+                        <button class="btn-icon" id="fx" style="color:${checklist.fixado ? 'var(--fixado-border)' : ''}" title="Fixar">📌</button>
+                        <button class="btn-icon" id="ar" title="Arquivar">📦</button>
+                        <button class="btn-icon" id="ex" title="Excluir">🗑️</button>
+                    </div>
+                    <div class="editor-body">
+                        <input type="text" class="title-input" id="ct" placeholder="Título da checklist" value="${escapeHtml(checklist.titulo)}">
+                        <div style="margin-bottom:10px;">
+                            <label style="font-weight:700;color:var(--text);">⚙️ Modo:</label>
+                            <select id="modoSelect" style="width:100%;padding:12px;border-radius:12px;border:2px solid var(--border);background:var(--input-bg);color:var(--text);font-size:0.9rem;font-weight:600;margin-top:4px;">
+                                <option value="padrao" ${checklist.modo === 'padrao' ? 'selected' : ''}>✅ Padrão — Comemorar ao concluir</option>
+                                <option value="reiniciar" ${checklist.modo === 'reiniciar' ? 'selected' : ''}>🔄 Reiniciar Automaticamente — Diário</option>
+                                <option value="excluir" ${checklist.modo === 'excluir' ? 'selected' : ''}>🗑 Excluir ao Concluir — Tarefas temporárias</option>
+                            </select>
+                        </div>
+                        <div id="checklistItems"></div>
+                        <button class="add-item-btn" id="addCheckItem">+ Adicionar Item</button>
+                    </div>
+                `;
+
+                app.appendChild(screen);
+
+                const tituloInput = screen.querySelector('#ct');
+                let currentCor = checklist.cor;
+                let currentCorFonte = checklist.corFonte;
+
+                const circleCor = screen.querySelector('#pc .color-circle');
+                const circleFonte = screen.querySelector('#pcf .color-circle');
+
+                let items = [...checklist.itens];
+
+                function renderItems() {
+                    const container = screen.querySelector('#checklistItems');
+                    container.innerHTML = '';
+
+                    items.forEach((it, idx) => {
+                        const row = document.createElement('div');
+                        row.className = 'checklist-item' + (it.concluido ? ' concluido' : '');
+                        row.draggable = true;
+                        row.dataset.index = idx;
+                        row.innerHTML = `
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" ${it.concluido ? 'checked' : ''}>
+                            <input type="text" class="item-text" value="${escapeHtml(it.texto)}" placeholder="Item...">
+                            <button class="btn-icon" style="font-size:0.9rem;width:40px;height:40px;" data-action="remover">🗑️</button>
+                        `;
+
+                        row.querySelector('input[type="checkbox"]').addEventListener('change', e => {
+                            items[idx].concluido = e.target.checked;
+                            update();
+                            renderItems();
+
+                            if (verificarConclusaoChecklist(checklist)) {
+                                celebrarConclusao();
+                                saveState();
+                                processarExclusaoAutomatica(pasta, checklist);
+                            }
+                        });
+
+                        row.querySelector('.item-text').addEventListener('input', e => {
+                            items[idx].texto = e.target.value;
+                            update();
+                        });
+
+                        row.querySelector('[data-action="remover"]').addEventListener('click', () => {
+                            items.splice(idx, 1);
+                            update();
+                            renderItems();
+                        });
+
+                        row.addEventListener('dragstart', e => {
+                            e.dataTransfer.setData('text/plain', idx.toString());
+                            row.style.opacity = '0.4';
+                        });
+
+                        row.addEventListener('dragend', () => {
+                            row.style.opacity = '1';
+                        });
+
+                        row.addEventListener('dragover', e => {
+                            e.preventDefault();
+                            row.style.borderTop = '2px solid var(--primary)';
+                        });
+
+                        row.addEventListener('dragleave', () => {
+                            row.style.borderTop = '';
+                        });
+
+                        row.addEventListener('drop', e => {
+                            e.preventDefault();
+                            row.style.borderTop = '';
+                            const from = parseInt(e.dataTransfer.getData('text/plain'));
+                            if (from !== idx) {
+                                const [moved] = items.splice(from, 1);
+                                items.splice(idx, 0, moved);
+                                update();
+                                renderItems();
+                            }
+                        });
+
+                        container.appendChild(row);
+                    });
+                }
+
+                function update() {
+                    checklist.titulo = tituloInput.value;
+                    checklist.itens = items;
+                    checklist.cor = currentCor;
+                    checklist.corFonte = currentCorFonte;
+                    checklist.modificadoEm = nowISO();
+                    checklist.modo = document.getElementById('modoSelect').value;
+
+                    if (!added) {
+                        if (!pasta.itens.find(i => i.id === checklist.id)) {
+                            pasta.itens.push(checklist);
+                            state.currentItemId = checklist.id;
+                        }
+                        added = true;
+                    }
+
+                    saveState();
+                }
+
+                const autoSave = debounce(update, 400);
+
+                tituloInput.addEventListener('input', autoSave);
+                document.getElementById('modoSelect').addEventListener('change', autoSave);
+                window.addEventListener('beforeunload', update);
+
+                // Botão Voltar
+                screen.querySelector('#ev').addEventListener('click', () => {
+                    update();
+                    state.currentView = 'pasta';
+                    state.currentItemId = null;
+                    render();
+                });
+
+                // Botão Cor da Checklist
+                screen.querySelector('#pc').addEventListener('click', () => {
+                    openColorPickerModal(currentCor, novaCor => {
+                        currentCor = novaCor;
+                        circleCor.style.background = novaCor;
+                        autoSave();
+                    });
+                });
+
+                // Botão Cor da Fonte
+                screen.querySelector('#pcf').addEventListener('click', () => {
+                    openColorPickerModal(currentCorFonte, novaCor => {
+                        currentCorFonte = novaCor;
+                        circleFonte.style.background = novaCor;
+                        autoSave();
+                    });
+                });
+
+                // Botão Fixar
+                screen.querySelector('#fx').addEventListener('click', () => {
+                    checklist.fixado = !checklist.fixado;
+                    update();
+                    screen.querySelector('#fx').style.color = checklist.fixado ? 'var(--fixado-border)' : '';
+                });
+
+                // Botão Arquivar
+                screen.querySelector('#ar').addEventListener('click', () => {
+                    checklist.arquivado = !checklist.arquivado;
+                    update();
+                    state.currentView = 'pasta';
+                    state.currentItemId = null;
+                    render();
+                });
+
+                // Botão Excluir
+                screen.querySelector('#ex').addEventListener('click', () => {
+                    if (confirm('Excluir?')) {
+                        if (!isNew) pasta.itens = pasta.itens.filter(i => i.id !== checklist.id);
+                        saveState();
+                        state.currentView = 'pasta';
+                        state.currentItemId = null;
+                        render();
+                    }
+                });
+
+                // Botão Adicionar Item
+                screen.querySelector('#addCheckItem').addEventListener('click', () => {
+                    items.push({ texto: '', concluido: false });
+                    update();
+                    renderItems();
+                    const lastInput = screen.querySelector('.checklist-item:last-child .item-text');
+                    if (lastInput) lastInput.focus();
+                });
+
+                renderItems();
+
+                if (isNew) setTimeout(() => tituloInput.focus(), 100);
+            }
+
+            // ============================================================
+            // TELA DE CONFIGURAÇÕES
+            // ============================================================
+
+            function renderConfig() {
+                clearApp();
+
+                const header = document.createElement('div');
+                header.className = 'header config-header';
+                header.innerHTML = `
+                    <button class="btn-voltar-premium" id="cv">Voltar</button>
+                    <span class="logo-text">
+                        <span class="logo-note">Note</span>
+                        <span class="logo-box">Box</span>
+                    </span>
+                `;
+                app.appendChild(header);
+
+                const main = document.createElement('div');
+                main.className = 'main-content';
+                main.innerHTML = `
+                    <div class="config-section">
+                        <div class="config-section-title">🎨 Aparência</div>
+                        <div class="config-list">
+                            <div class="config-item theme-option ${state.theme === 'claro' ? 'selected' : ''}" data-theme="claro">
+                                <span class="theme-dot" style="background:#1976d2;"></span>
+                                Claro
+                                <small style="margin-left:auto;color:var(--text2)">Padrão</small>
+                            </div>
+                            <div class="config-item theme-option ${state.theme === 'escuro' ? 'selected' : ''}" data-theme="escuro">
+                                <span class="theme-dot" style="background:#9e9e9e;"></span>
+                                Escuro
+                            </div>
+                            <div class="config-item theme-option ${state.theme === 'sakura' ? 'selected' : ''}" data-theme="sakura">
+                                <span class="theme-dot" style="background:#f08daa;"></span>
+                                Sakura
+                            </div>
+                            <div class="config-item theme-option ${state.theme === 'neo' ? 'selected' : ''}" data-theme="neo">
+                                <span class="theme-dot" style="background:#b44dff;"></span>
+                                Neo
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <div class="config-section-title">🔒 Segurança</div>
+                        <div class="config-list">
+                            <div class="config-item" style="flex-direction:column;align-items:stretch;gap:8px;">
+                                <span style="font-weight:600;color:var(--text);">Tempo de manter pressionado para abrir arquivadas</span>
+                                <div class="slider-container">
+                                    <input type="range" class="slider-input" id="tempoSlider" min="0" max="5" value="${state.tempoPressLonga}" step="1">
+                                    <span class="slider-value" id="tempoValor">${state.tempoPressLonga === 0 ? 'Imediato' : state.tempoPressLonga + 's'}</span>
+                                </div>
+                                <small style="color:var(--text2);">0 = acesso imediato ao manter pressionado</small>
+                            </div>
+                            <div class="config-item" style="flex-direction:column;align-items:stretch;gap:8px;">
+                                <span style="font-weight:600;color:var(--text);">Tempo de reautenticação de pastas trancadas</span>
+                                <div class="slider-container">
+                                    <input type="range" class="slider-input" id="reauthSlider" min="0" max="30" value="${state.tempoReautenticacao}" step="1">
+                                    <span class="slider-value" id="reauthValor">${state.tempoReautenticacao === 0 ? 'Nunca expira' : state.tempoReautenticacao + 's'}</span>
+                                </div>
+                                <small style="color:var(--text2);">0 = acesso livre após autenticação. Acima de 0, a senha será solicitada novamente após o tempo configurado.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <div class="config-section-title">✨ Comportamento</div>
+                        <div class="config-list">
+                            <div class="config-item" style="justify-content:space-between;">
+                                <span style="font-weight:600;color:var(--text);">Comemorar ao concluir checklist</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="ct" ${state.animacoesConclusao ? 'checked' : ''}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="config-item" style="justify-content:space-between;">
+                                <span style="font-weight:600;color:var(--text);">Efeitos visuais dos temas</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="av" ${state.animacoesVisuais ? 'checked' : ''}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                app.appendChild(main);
+
+                // Eventos
+                document.getElementById('cv').addEventListener('click', () => {
+                    state.currentView = 'home';
+                    render();
+                });
+
+                main.querySelectorAll('.theme-option').forEach(o => {
+                    o.addEventListener('click', () => {
+                        state.theme = o.dataset.theme;
+                        saveTheme();
+                        renderConfig();
+                    });
+                });
+
+                document.getElementById('ct').addEventListener('change', function() {
+                    state.animacoesConclusao = this.checked;
+                    saveSettings();
+                });
+
+                document.getElementById('av').addEventListener('change', function() {
+                    state.animacoesVisuais = this.checked;
+                    saveSettings();
+                    applyTheme(state.theme);
+                });
+
+                const tempoSlider = document.getElementById('tempoSlider');
+                const tempoValor = document.getElementById('tempoValor');
+                tempoSlider.addEventListener('input', function() {
+                    state.tempoPressLonga = parseInt(this.value);
+                    tempoValor.textContent = state.tempoPressLonga === 0 ? 'Imediato' : state.tempoPressLonga + 's';
+                    saveSettings();
+                });
+
+                const reauthSlider = document.getElementById('reauthSlider');
+                const reauthValor = document.getElementById('reauthValor');
+                reauthSlider.addEventListener('input', function() {
+                    state.tempoReautenticacao = parseInt(this.value);
+                    reauthValor.textContent = state.tempoReautenticacao === 0 ? 'Nunca expira' : state
+                        .tempoReautenticacao + 's';
+                    saveSettings();
+                });
+            }
+
+            // ============================================================
+            // BOTÃO FLUTUANTE (FAB)
+            // ============================================================
+
+            function renderFab(context) {
+                const existing = document.querySelector('.fab-container');
+                if (existing) existing.remove();
+
+                const fabContainer = document.createElement('div');
+                fabContainer.className = 'fab-container';
+
+                const fabBtn = document.createElement('button');
+                fabBtn.className = 'fab-btn';
+                fabBtn.textContent = '+';
+
+                const fabMenu = document.createElement('div');
+                fabMenu.className = 'fab-menu';
+
+                if (context === 'home') {
+                    const item1 = document.createElement('div');
+                    item1.className = 'fab-menu-item';
+                    item1.innerHTML = '📁 Nova Pasta';
+                    item1.addEventListener('click', () => {
+                        openNovaPastaModal();
+                        closeFab();
+                    });
+                    fabMenu.appendChild(item1);
+
+                    const item2 = document.createElement('div');
+                    item2.className = 'fab-menu-item';
+                    item2.innerHTML = '🔒 Nova Pasta Trancada';
+                    item2.addEventListener('click', () => {
+                        openNovaPastaTrancadaModal();
+                        closeFab();
+                    });
+                    fabMenu.appendChild(item2);
+                } else if (context === 'pasta') {
+                    const notaItem = document.createElement('div');
+                    notaItem.className = 'fab-menu-item';
+                    notaItem.innerHTML = '📝 Nova Nota';
+                    notaItem.addEventListener('click', () => {
+                        state.currentItemId = null;
+                        state.currentView = 'editorNota';
+                        render();
+                        closeFab();
+                    });
+                    fabMenu.appendChild(notaItem);
+
+                    const checkItem = document.createElement('div');
+                    checkItem.className = 'fab-menu-item';
+                    checkItem.innerHTML = '☑ Nova Checklist';
+                    checkItem.addEventListener('click', () => {
+                        state.currentItemId = null;
+                        state.currentView = 'editorChecklist';
+                        render();
+                        closeFab();
+                    });
+                    fabMenu.appendChild(checkItem);
+                }
+
+                fabBtn.addEventListener('click', () => {
+                    fabMenu.classList.toggle('open');
+                    fabBtn.classList.toggle('active');
+                });
+
+                fabContainer.appendChild(fabMenu);
+                fabContainer.appendChild(fabBtn);
+                document.body.appendChild(fabContainer);
+
+                function closeFab() {
+                    fabMenu.classList.remove('open');
+                    fabBtn.classList.remove('active');
+                }
+
+                document.addEventListener('click', function outsideClick(e) {
+                    if (!fabContainer.contains(e.target)) closeFab();
+                });
+            }
+
+            // ============================================================
+            // LONG PRESS (PRESSÃO LONGA)
+            // ============================================================
+
+            function addLongPress(el, cb, dur = 500) {
+                let timer;
+                let triggered = false;
+
+                const start = () => {
+                    triggered = false;
+                    if (dur === 0) {
+                        triggered = true;
+                        cb();
+                        return;
+                    }
+                    timer = setTimeout(() => {
+                        triggered = true;
+                        cb();
+                    }, dur);
+                };
+
+                const cancel = () => {
+                    if (timer) clearTimeout(timer);
+                    timer = null;
+                };
+
+                const prevent = e => {
+                    if (triggered) e.preventDefault();
+                };
+
+                el.addEventListener('mousedown', start);
+                el.addEventListener('touchstart', start, { passive: true });
+                el.addEventListener('mouseup', cancel);
+                el.addEventListener('mouseleave', cancel);
+                el.addEventListener('touchend', cancel);
+                el.addEventListener('touchcancel', cancel);
+                el.addEventListener('click', prevent);
+                el.addEventListener('contextmenu', e => e.preventDefault());
+            }
+
+            // ============================================================
+            // INICIALIZAÇÃO
+            // ============================================================
+
+            function init() {
+                loadState();
+                applyTheme(state.theme);
+                updateConfettiColors();
+                resizeCanvas();
+                state.currentView = 'home';
+                render();
+            }
+
+            init();
+
+            console.log('📁 NoteBox — Versão expandida pronta! 🚀');
+        })();
+    </script>
+</body>
+</html>
